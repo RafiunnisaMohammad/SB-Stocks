@@ -1,0 +1,301 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.login-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ===========================
+   LEFT SIDE
+=========================== */
+
+.login-left {
+  width: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 50px 70px;
+}
+
+.brand h2 {
+  color: #2563eb;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.login-box {
+  max-width: 420px;
+}
+
+.login-box h1 {
+  font-size: 38px;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+.login-box label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.login-box input[type="email"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.login-box input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.login-options {
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.forgot-password {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ===========================
+   DIVIDER
+=========================== */
+
+.divider {
+  margin: 30px 0;
+  text-align: center;
+  color: #9ca3af;
+  position: relative;
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 34%;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+/* ===========================
+   SOCIAL BUTTONS
+=========================== */
+
+.social-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.google-btn,
+.apple-btn {
+  flex: 1;
+  padding: 14px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.google-btn:hover,
+.apple-btn:hover {
+  background: #f3f4f6;
+}
+
+.register-link {
+  margin-top: 30px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.register-link a {
+  margin-left: 6px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ===========================
+   RIGHT SIDE
+=========================== */
+
+.login-right {
+  width: 50%;
+  background: linear-gradient(135deg, #081c4d, #163c96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px;
+  color: white;
+}
+
+.overlay {
+  max-width: 500px;
+}
+
+.overlay h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.overlay p {
+  color: blue;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 18px;
+  color: blue;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 16px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.portfolio-card {
+  margin-top: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 25px;
+  border-radius: 18px;
+}
+
+.portfolio-card span {
+  color: #bfdbfe;
+}
+
+.portfolio-card h2 {
+  margin: 12px 0;
+  font-size: 36px;
+}
+
+.portfolio-card p {
+  color: #4ade80;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 992px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+
+  .login-left {
+    padding: 40px 25px;
+  }
+
+  .login-right {
+    padding: 50px 25px;
+  }
+
+  .overlay h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 576px) {
+  .brand h2 {
+    text-align: center;
+  }
+
+  .login-box h1 {
+    font-size: 30px;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+  }
+
+  .login-options {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .overlay h1 {
+    font-size: 30px;
+  }
+
+  .portfolio-card h2 {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,711 @@
+/* ===========================================
+   SETTINGS PAGE - PART 1
+   Global + Sidebar + Navbar
+=========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4f7fc;
+  overflow-x: hidden;
+}
+
+.settingsPage {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fc;
+}
+
+/* ===========================================
+   SIDEBAR
+=========================================== */
+
+.sidebar {
+  width: 260px;
+  background: #081b4b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  padding: 25px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 45px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+}
+
+.logo h2 {
+  font-size: 26px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 16px;
+}
+
+.sidebar ul li svg {
+  font-size: 18px;
+}
+
+.sidebar ul li:hover {
+  background: #1b4ddb;
+}
+
+.sidebar ul li.active {
+  background: #1b4ddb;
+}
+
+.logoutBtn {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: #ff4d4f;
+  color: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.logoutBtn:hover {
+  background: #d9363e;
+}
+
+/* ===========================================
+   MAIN CONTENT
+=========================================== */
+
+.mainContent {
+  flex: 1;
+  margin-left: 260px;
+  padding: 30px;
+}
+
+/* ===========================================
+   TOP NAVBAR
+=========================================== */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 18px 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.searchBox {
+  width: 420px;
+  height: 50px;
+  background: #f5f7fb;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.searchIcon {
+  color: #777;
+  margin-right: 12px;
+  font-size: 18px;
+}
+
+.searchBox input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===========================================
+   WALLET
+=========================================== */
+
+.wallet {
+  background: #1b4ddb;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ===========================================
+   NOTIFICATIONS
+=========================================== */
+
+.notification {
+  position: relative;
+}
+
+.icon {
+  font-size: 22px;
+  color: #1b4ddb;
+  cursor: pointer;
+}
+
+.notificationBox {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  width: 270px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 18px;
+  z-index: 100;
+}
+
+.notificationBox h4 {
+  color: #1b4ddb;
+  margin-bottom: 12px;
+}
+
+.notificationBox p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.notificationBox p:last-child {
+  border-bottom: none;
+}
+
+/* ===========================================
+   PROFILE
+=========================================== */
+
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.profileIcon {
+  font-size: 36px;
+  color: #1b4ddb;
+}
+
+.profile span {
+  font-weight: 600;
+  color: #333;
+}
+
+.profileBox {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 190px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.profileBox p {
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.profileBox p:hover {
+  background: #f5f7fb;
+  color: #1b4ddb;
+}
+/* ===========================================
+   PAGE HEADER
+=========================================== */
+
+.pageHeader {
+  margin-bottom: 30px;
+}
+
+.pageHeader h1 {
+  font-size: 34px;
+  color: #081b4b;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pageHeader p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* ===========================================
+   SETTINGS GRID
+=========================================== */
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* ===========================================
+   SETTINGS CARD
+=========================================== */
+
+.settingsCard {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.settingsCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ===========================================
+   CARD TITLE
+=========================================== */
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.cardTitle svg {
+  font-size: 24px;
+  color: #1b4ddb;
+}
+
+.cardTitle h2 {
+  font-size: 24px;
+  color: #081b4b;
+  font-weight: 600;
+}
+
+/* ===========================================
+   SETTING LABEL
+=========================================== */
+
+.settingLabel {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+/* ===========================================
+   THEME BUTTONS
+=========================================== */
+
+.themeButtons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.themeButtons button {
+  flex: 1;
+  border: 2px solid #dbe4ff;
+  background: #f5f7fb;
+  color: #333;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.themeButtons button:hover {
+  border-color: #1b4ddb;
+  background: #edf2ff;
+}
+
+.activeTheme {
+  background: #1b4ddb !important;
+  color: #fff !important;
+  border-color: #1b4ddb !important;
+}
+
+/* ===========================================
+   SETTING ROW
+=========================================== */
+
+.settingRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.settingRow:last-child {
+  border-bottom: none;
+}
+
+.settingRow h4 {
+  font-size: 17px;
+  color: #222;
+  margin-bottom: 4px;
+}
+
+.settingRow p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.4;
+}
+
+/* ===========================================
+   CLICKABLE ROW
+=========================================== */
+
+.clickable {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.clickable:hover {
+  background: #f8f9ff;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 10px;
+}
+
+.settingLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #081b4b;
+  font-weight: 500;
+}
+
+.settingLeft svg {
+  color: #1b4ddb;
+  font-size: 18px;
+}
+/* ===========================================
+   TOGGLE SWITCH
+=========================================== */
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 55px;
+  height: 30px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #cfd8dc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  width: 22px;
+  height: 22px;
+  left: 4px;
+  bottom: 4px;
+  background: #fff;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+.switch input:checked + .slider {
+  background: #1b4ddb;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(25px);
+}
+
+/* ===========================================
+   LANGUAGE SECTION
+=========================================== */
+
+.languageBox {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.languageBox label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.languageBox select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.languageBox select:focus {
+  border-color: #1b4ddb;
+  box-shadow: 0 0 8px rgba(27, 77, 219, 0.2);
+}
+
+/* ===========================================
+   CARD ANIMATION
+=========================================== */
+
+.settingsCard {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================================
+   BUTTON & INPUT TRANSITIONS
+=========================================== */
+
+button,
+select {
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+/* ===========================================
+   RESPONSIVE DESIGN
+=========================================== */
+
+@media (max-width: 1200px) {
+  .settingsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .mainContent {
+    margin-left: 220px;
+    padding: 20px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .topRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mainContent {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  .pageHeader h1 {
+    font-size: 28px;
+  }
+
+  .settingsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .settingsCard {
+    padding: 22px;
+  }
+
+  .topbar {
+    padding: 18px;
+  }
+
+  .wallet {
+    display: none;
+  }
+
+  .profile span {
+    display: none;
+  }
+
+  .settingRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .themeButtons {
+    flex-direction: column;
+  }
+
+  .themeButtons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader h1 {
+    font-size: 24px;
+  }
+
+  .pageHeader p {
+    font-size: 14px;
+  }
+
+  .cardTitle h2 {
+    font-size: 20px;
+  }
+
+  .cardTitle svg {
+    font-size: 20px;
+  }
+
+  .searchBox {
+    height: 45px;
+  }
+
+  .searchBox input {
+    font-size: 14px;
+  }
+
+  .notificationBox {
+    width: 240px;
+    right: -40px;
+  }
+
+  .profileBox {
+    width: 170px;
+    right: -20px;
+  }
+
+  .settingRow h4 {
+    font-size: 15px;
+  }
+
+  .settingRow p {
+    font-size: 13px;
+  }
+
+  .languageBox select {
+    font-size: 14px;
+  }
+}
+
+/* ===========================================
+   CUSTOM SCROLLBAR
+=========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf2ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b4ddb;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1439b3;
+}
+
+/* ===========================================
+   END OF SETTINGS.CSS
+=========================================== */

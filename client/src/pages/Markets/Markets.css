@@ -1,0 +1,908 @@
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+
+.stockMarket {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+
+  background: #0f172a;
+
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  padding: 30px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 40px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.logo h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 14px 18px;
+
+  border-radius: 12px;
+
+  margin-bottom: 10px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  font-size: 16px;
+}
+
+.sidebar ul li:hover {
+  background: #1d4ed8;
+}
+
+.sidebar ul li.active {
+  background: #2563eb;
+}
+
+.logoutBtn {
+  width: 100%;
+
+  border: none;
+
+  background: #b91c1c;
+
+  color: white;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 10px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: 0.3s;
+}
+
+.logoutBtn:hover {
+  background: #dc2626;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.mainContent {
+  flex: 1;
+
+  margin-left: 260px;
+
+  padding: 30px;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topbar {
+  background: white;
+
+  padding: 18px 25px;
+
+  border-radius: 18px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+  margin-bottom: 30px;
+}
+
+.topRight {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.searchBox {
+  width: 420px;
+
+  height: 48px;
+
+  background: #f4f6fb;
+
+  border-radius: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 18px;
+}
+
+.searchIcon {
+  color: #64748b;
+
+  font-size: 18px;
+}
+
+.searchBox input {
+  flex: 1;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  margin-left: 12px;
+
+  font-size: 15px;
+}
+
+/* ==========================================
+   WALLET
+========================================== */
+
+.wallet {
+  background: #2563eb;
+
+  color: white;
+
+  padding: 12px 20px;
+
+  border-radius: 12px;
+
+  font-weight: 600;
+
+  font-size: 15px;
+}
+
+/* ==========================================
+   NOTIFICATION
+========================================== */
+
+.notification {
+  position: relative;
+}
+
+.notification .icon {
+  font-size: 24px;
+
+  cursor: pointer;
+
+  color: #334155;
+}
+
+.notificationBox {
+  position: absolute;
+
+  right: 0;
+
+  top: 45px;
+
+  width: 280px;
+
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
+  padding: 18px;
+
+  z-index: 100;
+}
+
+.notificationBox h4 {
+  margin-bottom: 15px;
+
+  color: #0f172a;
+}
+
+.notificationBox p {
+  padding: 12px 0;
+
+  border-bottom: 1px solid #eee;
+
+  font-size: 14px;
+
+  color: #475569;
+}
+
+.notificationBox p:last-child {
+  border: none;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  position: relative;
+
+  cursor: pointer;
+}
+
+.profileIcon {
+  font-size: 38px;
+
+  color: #2563eb;
+}
+
+.profile span {
+  font-weight: 600;
+
+  color: #0f172a;
+}
+
+.profileBox {
+  position: absolute;
+
+  top: 55px;
+
+  right: 0;
+
+  width: 200px;
+
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+
+  z-index: 100;
+}
+
+.profileBox p {
+  padding: 15px 20px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  border-bottom: 1px solid #eee;
+}
+
+.profileBox p:last-child {
+  border-bottom: none;
+}
+
+.profileBox p:hover {
+  background: #2563eb;
+
+  color: white;
+}
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.pageHeader {
+  margin-bottom: 30px;
+}
+
+.pageHeader h1 {
+  font-size: 34px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+
+  margin-bottom: 10px;
+}
+
+.pageHeader p {
+  color: #64748b;
+
+  font-size: 16px;
+}
+
+/* ==========================================
+   FILTER CONTAINER
+========================================== */
+
+.filterContainer {
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  margin-bottom: 25px;
+}
+
+/* ==========================================
+   MARKET SEARCH
+========================================== */
+
+.marketSearch {
+  width: 100%;
+
+  height: 55px;
+
+  border: 2px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  margin-bottom: 25px;
+
+  transition: 0.3s;
+}
+
+.marketSearch:focus-within {
+  border-color: #2563eb;
+
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+}
+
+.marketSearch input {
+  flex: 1;
+
+  border: none;
+
+  outline: none;
+
+  margin-left: 12px;
+
+  background: transparent;
+
+  font-size: 16px;
+
+  color: #334155;
+}
+
+.marketSearch input::placeholder {
+  color: #94a3b8;
+}
+
+/* ==========================================
+   SECTOR BUTTONS
+========================================== */
+
+.sectorButtons {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.sectorButtons button {
+  padding: 12px 22px;
+
+  border: none;
+
+  border-radius: 30px;
+
+  background: #eef2ff;
+
+  color: #2563eb;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.sectorButtons button:hover {
+  background: #2563eb;
+
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+.sectorButtons button.active {
+  background: #2563eb;
+
+  color: white;
+}
+
+/* ==========================================
+   CATEGORY BUTTONS
+========================================== */
+
+.categoryButtons {
+  display: flex;
+
+  gap: 18px;
+
+  flex-wrap: wrap;
+
+  margin-bottom: 30px;
+}
+
+.categoryButtons button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px 24px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: white;
+
+  color: #334155;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+
+  transition: 0.3s;
+}
+
+.categoryButtons button:hover {
+  transform: translateY(-3px);
+
+  background: #2563eb;
+
+  color: white;
+}
+
+.categoryButtons button svg {
+  font-size: 18px;
+}
+
+.activeCategory {
+  background: #2563eb !important;
+
+  color: white !important;
+}
+
+/* ==========================================
+   SECTION SPACING
+========================================== */
+
+.pageHeader,
+.filterContainer,
+.categoryButtons {
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+/* ==========================================
+   STOCK GRID
+========================================== */
+
+.stockGrid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+  gap: 25px;
+
+  margin-top: 25px;
+}
+
+/* ==========================================
+   STOCK CARD
+========================================== */
+
+.stockCard {
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+
+  transition: 0.35s;
+
+  cursor: pointer;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.stockCard:hover {
+  transform: translateY(-8px);
+
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.18);
+}
+
+/* ==========================================
+   CARD TOP
+========================================== */
+
+.cardTop {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.stockLogo {
+  width: 55px;
+
+  height: 55px;
+
+  border-radius: 14px;
+
+  background: #eff6ff;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: #2563eb;
+
+  font-size: 28px;
+
+  font-weight: bold;
+}
+
+.stockChange {
+  font-size: 15px;
+
+  font-weight: 700;
+}
+
+.stockChange.green {
+  color: #16a34a;
+}
+
+.stockChange.red {
+  color: #dc2626;
+}
+
+/* ==========================================
+   COMPANY INFO
+========================================== */
+
+.companyName {
+  font-size: 21px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+
+  margin-bottom: 5px;
+}
+
+.companySymbol {
+  color: #64748b;
+
+  font-size: 15px;
+
+  margin-bottom: 15px;
+}
+
+.stockPrice {
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: #111827;
+
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   CHART PLACEHOLDER
+========================================== */
+
+.miniChart {
+  width: 100%;
+
+  height: 90px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: #1e3a8a;
+
+  font-size: 28px;
+
+  margin-bottom: 22px;
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.cardFooter {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.sectorBadge {
+  padding: 8px 16px;
+
+  border-radius: 30px;
+
+  background: #eef2ff;
+
+  color: #2563eb;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.tradeBtn {
+  border: none;
+
+  outline: none;
+
+  background: #2563eb;
+
+  color: white;
+
+  padding: 11px 22px;
+
+  border-radius: 12px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.tradeBtn:hover {
+  background: #1d4ed8;
+
+  transform: scale(1.05);
+}
+
+/* ==========================================
+   EMPTY RESULT
+========================================== */
+
+.noStocks {
+  grid-column: 1/-1;
+
+  background: white;
+
+  padding: 60px;
+
+  border-radius: 18px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 18px;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf2f7;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+  .stockGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 90px;
+  }
+
+  .sidebar h2 {
+    display: none;
+  }
+
+  .sidebar li {
+    justify-content: center;
+
+    font-size: 0;
+  }
+
+  .sidebar li svg {
+    font-size: 20px;
+  }
+
+  .logoutBtn {
+    font-size: 0;
+  }
+
+  .logoutBtn svg {
+    font-size: 20px;
+  }
+
+  .mainContent {
+    margin-left: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+
+    gap: 20px;
+
+    align-items: flex-start;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .topRight {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .stockGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .mainContent {
+    padding: 18px;
+  }
+
+  .pageHeader h1 {
+    font-size: 28px;
+  }
+
+  .sectorButtons {
+    gap: 10px;
+  }
+
+  .sectorButtons button {
+    font-size: 13px;
+
+    padding: 10px 16px;
+  }
+
+  .categoryButtons {
+    gap: 12px;
+  }
+
+  .categoryButtons button {
+    width: 100%;
+
+    justify-content: center;
+  }
+}

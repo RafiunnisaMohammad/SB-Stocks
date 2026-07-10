@@ -1,0 +1,1410 @@
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4f7fc;
+}
+
+.stockDetails {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fc;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background: #0f172a;
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 24px 16px;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.logo h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ==========================================
+   MENU
+========================================== */
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar ul li {
+  height: 50px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+/* Remove default button styles */
+
+.sidebar ul li button {
+  all: unset;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 0 18px;
+
+  box-sizing: border-box;
+
+  cursor: pointer;
+
+  color: #cbd5e1;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sidebar ul li button svg {
+  font-size: 20px;
+  color: #cbd5e1;
+  min-width: 20px;
+}
+
+/* Hover */
+
+.sidebar ul li:hover {
+  background: #1d4ed8;
+}
+
+.sidebar ul li:hover button {
+  color: #ffffff;
+}
+
+.sidebar ul li:hover button svg {
+  color: #ffffff;
+}
+
+/* Active */
+
+.sidebar ul li.active {
+  background: #2563eb;
+}
+
+.sidebar ul li.active button {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar ul li.active button svg {
+  color: #ffffff;
+}
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+.logoutBtn {
+  all: unset;
+
+  height: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  background: #dc2626;
+  color: #ffffff;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.logoutBtn:hover {
+  background: #b91c1c;
+}
+
+.logoutBtn svg {
+  font-size: 18px;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 250px;
+    z-index: 999;
+  }
+}
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+/* Sidebar section end */
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.mainContent {
+  flex: 1;
+
+  margin-left: 260px;
+
+  padding: 30px;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topbar {
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 18px 25px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+  margin-bottom: 30px;
+}
+
+.leftTop {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+.backBtn {
+  width: 45px;
+  height: 45px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 18px;
+
+  transition: 0.3s;
+}
+
+.backBtn:hover {
+  background: #1d4ed8;
+
+  transform: scale(1.05);
+}
+
+.leftTop h2 {
+  font-size: 26px;
+
+  color: #0f172a;
+}
+
+/* ==========================================
+   RIGHT TOP
+========================================== */
+
+.topRight {
+  display: flex;
+
+  align-items: center;
+
+  gap: 25px;
+}
+
+/* ==========================================
+   WALLET
+========================================== */
+
+.wallet {
+  background: #2563eb;
+
+  color: white;
+
+  padding: 12px 20px;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-weight: 600;
+}
+
+/* ==========================================
+   NOTIFICATION
+========================================== */
+
+.notification {
+  position: relative;
+}
+
+.notification .icon {
+  font-size: 24px;
+
+  cursor: pointer;
+
+  color: #334155;
+}
+
+.notificationBox {
+  position: absolute;
+
+  top: 45px;
+
+  right: 0;
+
+  width: 280px;
+
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
+  padding: 18px;
+
+  z-index: 100;
+}
+
+.notificationBox h4 {
+  margin-bottom: 15px;
+
+  color: #0f172a;
+}
+
+.notificationBox p {
+  padding: 12px 0;
+
+  border-bottom: 1px solid #eeeeee;
+
+  color: #475569;
+
+  font-size: 14px;
+}
+
+.notificationBox p:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  position: relative;
+
+  cursor: pointer;
+}
+
+.profileIcon {
+  font-size: 38px;
+
+  color: #2563eb;
+}
+
+.profile span {
+  font-weight: 600;
+
+  color: #0f172a;
+}
+
+.profileBox {
+  position: absolute;
+
+  top: 55px;
+
+  right: 0;
+
+  width: 200px;
+
+  background: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+
+  z-index: 100;
+}
+
+.profileBox p {
+  padding: 15px 20px;
+
+  border-bottom: 1px solid #eeeeee;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.profileBox p:last-child {
+  border-bottom: none;
+}
+
+.profileBox p:hover {
+  background: #2563eb;
+
+  color: white;
+}
+/* ==========================================
+   COMPANY HEADER
+========================================== */
+
+.companyHeader {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  margin-bottom: 30px;
+}
+
+.companyLeft {
+  display: flex;
+
+  align-items: center;
+
+  gap: 22px;
+}
+
+/* ==========================================
+   COMPANY LOGO
+========================================== */
+
+.companyLogo {
+  width: 90px;
+
+  height: 90px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+  color: white;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.companyLeft h1 {
+  font-size: 34px;
+
+  color: #0f172a;
+
+  margin-bottom: 8px;
+}
+
+.companyLeft p {
+  color: #64748b;
+
+  font-size: 16px;
+}
+
+/* ==========================================
+   LIVE PRICE
+========================================== */
+
+.companyRight {
+  text-align: right;
+}
+
+.companyRight h1 {
+  font-size: 42px;
+
+  color: #0f172a;
+
+  margin-bottom: 10px;
+
+  font-weight: 700;
+}
+
+.gain {
+  color: #16a34a;
+
+  font-size: 18px;
+
+  font-weight: 700;
+}
+
+.loss {
+  color: #dc2626;
+
+  font-size: 18px;
+
+  font-weight: 700;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.actionButtons {
+  display: flex;
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.buyBtn {
+  flex: 1;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #15803d;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+}
+
+.buyBtn:hover {
+  background: #116230;
+
+  transform: translateY(-3px);
+}
+
+.sellBtn {
+  flex: 1;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #dc2626;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+}
+
+.sellBtn:hover {
+  background: #b91c1c;
+
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   SMALL INFO UNDER PRICE
+========================================== */
+
+.priceInfo {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 18px;
+
+  margin-top: 12px;
+}
+
+.priceBadge {
+  background: #eef2ff;
+
+  color: #2563eb;
+
+  padding: 8px 16px;
+
+  border-radius: 25px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* ==========================================
+   COMPANY HEADER ANIMATION
+   Note: animation properties moved to the
+   original .companyHeader and .actionButtons
+   declarations to avoid duplicate selectors.
+========================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+/* ==========================================
+   DETAILS GRID
+========================================== */
+
+.detailsGrid {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+/* ==========================================
+   INFO CARD
+========================================== */
+
+.infoCard {
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+
+  transition: 0.35s;
+
+  cursor: pointer;
+}
+
+.infoCard:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.18);
+}
+
+.infoCard h3 {
+  font-size: 15px;
+
+  color: #64748b;
+
+  margin-bottom: 12px;
+
+  font-weight: 500;
+}
+
+.infoCard h2 {
+  font-size: 28px;
+
+  color: #0f172a;
+
+  font-weight: 700;
+}
+
+/* ==========================================
+   CHART CARD
+========================================== */
+
+.chartCard {
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  margin-bottom: 30px;
+
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.chartHeader {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.chartHeader h2 {
+  font-size: 28px;
+
+  color: #0f172a;
+}
+
+.chartHeader p {
+  color: #64748b;
+
+  font-size: 15px;
+}
+
+/* ==========================================
+   CHART AREA
+========================================== */
+
+.chartArea {
+  height: 350px;
+
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+}
+
+.chartIcon {
+  font-size: 80px;
+
+  color: #2563eb;
+
+  margin-bottom: 20px;
+}
+
+.chartArea h3 {
+  font-size: 28px;
+
+  color: #0f172a;
+
+  margin-bottom: 10px;
+}
+
+.chartArea p {
+  color: #64748b;
+
+  max-width: 450px;
+
+  line-height: 1.7;
+}
+
+/* ==========================================
+   ABOUT COMPANY
+========================================== */
+
+.aboutCard {
+  background: #ffffff;
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+
+  margin-bottom: 30px;
+}
+
+.aboutCard h2 {
+  font-size: 28px;
+
+  color: #0f172a;
+
+  margin-bottom: 20px;
+}
+
+.aboutCard p {
+  font-size: 16px;
+
+  color: #475569;
+
+  line-height: 1.9;
+
+  text-align: justify;
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.chartCard:hover,
+.aboutCard:hover {
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+
+  transition: 0.35s;
+}
+
+/* ==========================================
+   FADE ANIMATION
+========================================== */
+
+.detailsGrid,
+.chartCard,
+.aboutCard {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modalOverlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.65);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 1000;
+
+  animation: fadeOverlay 0.3s ease;
+}
+
+/* ==========================================
+   BUY / SELL MODAL
+========================================== */
+
+.tradeModal {
+  width: 430px;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  padding: 35px;
+
+  text-align: center;
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+
+  animation: popup 0.35s ease;
+}
+
+.tradeModal h2 {
+  font-size: 30px;
+
+  color: #0f172a;
+
+  margin-bottom: 15px;
+}
+
+.tradeModal h3 {
+  color: #2563eb;
+
+  margin: 15px 0;
+
+  font-size: 22px;
+}
+
+.tradeModal p {
+  color: #64748b;
+
+  font-size: 16px;
+
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   QUANTITY BOX
+========================================== */
+
+.quantityBox {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 20px;
+
+  margin: 30px 0;
+}
+
+.quantityBox button {
+  width: 48px;
+
+  height: 48px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.quantityBox button:hover {
+  background: #1d4ed8;
+
+  transform: scale(1.08);
+}
+
+.quantityBox span {
+  min-width: 70px;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+
+  text-align: center;
+}
+
+/* ==========================================
+   MODAL BUTTONS
+========================================== */
+
+.modalButtons {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.cancelBtn {
+  flex: 1;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #e2e8f0;
+
+  color: #334155;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.cancelBtn:hover {
+  background: #cbd5e1;
+}
+
+.confirmBtn {
+  flex: 1;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #15803d;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.confirmBtn:hover {
+  background: #166534;
+}
+
+.sellConfirmBtn {
+  flex: 1;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #dc2626;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.sellConfirmBtn:hover {
+  background: #b91c1c;
+}
+
+/* ==========================================
+   SUCCESS MODAL
+========================================== */
+
+.successModal {
+  width: 420px;
+
+  background: #ffffff;
+
+  border-radius: 22px;
+
+  padding: 40px 30px;
+
+  text-align: center;
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+
+  animation: popup 0.35s ease;
+}
+
+.successModal h1 {
+  font-size: 70px;
+
+  margin-bottom: 20px;
+}
+
+.successModal h2 {
+  font-size: 28px;
+
+  color: #16a34a;
+
+  margin-bottom: 15px;
+}
+
+.successModal p {
+  color: #64748b;
+
+  line-height: 1.7;
+
+  margin-bottom: 30px;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes popup {
+  from {
+    opacity: 0;
+
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+/* ---------- Large Laptop ---------- */
+
+@media (max-width: 1400px) {
+  .companyHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .companyRight {
+    text-align: left;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+
+  .mainContent {
+    margin-left: 220px;
+
+    padding: 20px;
+  }
+
+  .topbar {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+  .topRight {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+  .companyLeft {
+    flex-direction: column;
+
+    text-align: center;
+
+    width: 100%;
+  }
+
+  .companyRight {
+    width: 100%;
+
+    text-align: center;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .mainContent {
+    margin-left: 0;
+
+    padding: 15px;
+  }
+
+  .topbar {
+    padding: 15px;
+  }
+
+  .leftTop h2 {
+    font-size: 22px;
+  }
+
+  .wallet {
+    font-size: 14px;
+
+    padding: 10px 15px;
+  }
+
+  .companyHeader {
+    padding: 20px;
+  }
+
+  .companyLogo {
+    width: 70px;
+
+    height: 70px;
+
+    font-size: 22px;
+  }
+
+  .companyLeft h1 {
+    font-size: 26px;
+  }
+
+  .companyRight h1 {
+    font-size: 32px;
+  }
+
+  .detailsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .chartArea {
+    height: 260px;
+  }
+
+  .chartIcon {
+    font-size: 60px;
+  }
+
+  .chartArea h3 {
+    font-size: 22px;
+  }
+
+  .tradeModal,
+  .successModal {
+    width: 95%;
+
+    padding: 25px;
+  }
+}
+
+/* ---------- Small Mobile ---------- */
+
+@media (max-width: 480px) {
+  .companyLeft h1 {
+    font-size: 22px;
+  }
+
+  .companyRight h1 {
+    font-size: 28px;
+  }
+
+  .buyBtn,
+  .sellBtn {
+    font-size: 16px;
+  }
+
+  .infoCard h2 {
+    font-size: 22px;
+  }
+
+  .chartHeader {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .quantityBox {
+    gap: 10px;
+  }
+
+  .quantityBox span {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e5e7eb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+/* ==========================================
+   GLOBAL ANIMATION
+========================================== */
+
+.stockDetails:not(:root) {
+  animation: pageFade 0.5s ease;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   BUTTON RIPPLE EFFECT
+========================================== */
+
+.buyBtn,
+.sellBtn,
+.confirmBtn,
+.sellConfirmBtn,
+.cancelBtn,
+.backBtn {
+  transition: all 0.3s ease;
+}
+
+.buyBtn:active,
+.sellBtn:active,
+.confirmBtn:active,
+.sellConfirmBtn:active,
+.cancelBtn:active,
+.backBtn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================
+   CARD HOVER EFFECT
+========================================== */
+
+.infoCard,
+.chartCard,
+.aboutCard {
+  transition: all 0.3s ease;
+}
+
+.infoCard:hover,
+.chartCard:hover,
+.aboutCard:hover {
+  transform: translateY(-5px);
+}

@@ -1,0 +1,359 @@
+/* ==========================================
+   GLOBAL LAYOUT
+========================================== */
+
+.transactionPage {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.mainContent {
+  flex: 1;
+  margin-left: 260px;
+  padding: 25px;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar {
+  background: #ffffff;
+  padding: 16px 22px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+/* ==========================================
+   SEARCH BOX
+========================================== */
+
+.searchBox {
+  width: 420px;
+  height: 46px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.searchIcon {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.searchBox input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+/* ==========================================
+   RIGHT SIDE TOPBAR
+========================================== */
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ==========================================
+   WALLET
+========================================== */
+
+.wallet {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ==========================================
+   NOTIFICATION
+========================================== */
+
+.notification {
+  position: relative;
+}
+
+.notification .icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #334155;
+}
+
+.notificationBox {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 260px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  padding: 14px;
+  z-index: 10;
+}
+
+.notificationBox h4 {
+  margin-bottom: 10px;
+}
+
+.notificationBox p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.notificationBox p:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  cursor: pointer;
+}
+
+.profileIcon {
+  font-size: 34px;
+  color: #2563eb;
+}
+
+.profile span {
+  font-weight: 600;
+}
+
+.profileBox {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 180px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.profileBox p {
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: 0.2s;
+}
+
+.profileBox p:hover {
+  background: #2563eb;
+  color: white;
+}
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.pageHeader {
+  margin-bottom: 18px;
+}
+
+.pageHeader h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.pageHeader p {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ==========================================
+   FILTER BAR / TABS
+========================================== */
+
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.tabs button:hover {
+  background: #cbd5e1;
+}
+
+.tabs button.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.tableContainer {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  font-size: 13px;
+  color: #64748b;
+  padding: 12px 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tbody td {
+  padding: 14px 10px;
+  font-size: 14px;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ==========================================
+   STOCK CELL
+========================================== */
+
+.stockCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stockCell .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.stockCell h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.stockCell p {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ==========================================
+   TYPE BADGES
+========================================== */
+
+.type {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.type.buy {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.type.sell {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.status {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.completed {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+/* ==========================================
+   RESPONSIVE TABLE
+========================================== */
+
+@media (max-width: 768px) {
+  .searchBox {
+    width: 100%;
+  }
+
+  .filterBar {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  tbody td {
+    padding: 10px 6px;
+  }
+}
