@@ -66,6 +66,27 @@ const getStockBySymbol = async (req, res) => {
   }
 };
 
+// Search Stocks
+const searchStocks = async (req, res) => {
+  try {
+    const keyword = req.query.q;
+
+    const stocks = await Stock.find({
+      $or: [
+        { symbol: { $regex: keyword, $options: "i" } },
+        { companyName: { $regex: keyword, $options: "i" } },
+      ],
+    });
+
+    res.status(200).json(stocks);
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
 // Update stock price
 const updateStockPrice = async (req, res) => {
   try {
@@ -97,5 +118,6 @@ module.exports = {
   addStock,
   getAllStocks,
   getStockBySymbol,
+  searchStocks,
   updateStockPrice,
 };

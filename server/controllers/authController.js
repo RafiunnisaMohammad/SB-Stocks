@@ -7,6 +7,19 @@ const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
+    // Validation
+if (!name?.trim() || !email?.trim() || !password?.trim()) {
+  return res.status(400).json({
+    message: "Please fill all required fields",
+  });
+}
+
+if (password.length < 6) {
+  return res.status(400).json({
+    message: "Password must be at least 6 characters",
+  });
+}
+
     const userExists = await User.findOne({ email });
 
     if (userExists) {
@@ -43,6 +56,12 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
+
+    if (!email?.trim() || !password?.trim()) {
+  return res.status(400).json({
+    message: "Email and password are required",
+  });
+}
 
     const user = await User.findOne({ email });
 

@@ -5,6 +5,11 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const stockRoutes = require("./routes/stockRoutes");
 const tradeRoutes = require("./routes/tradeRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const {
+  notFound,
+  errorHandler,
+} = require("./middleware/errorMiddleware");
 
 dotenv.config();
 
@@ -19,7 +24,10 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/stocks", stockRoutes);
 app.use("/api/trade", tradeRoutes);
-
+app.use("/api/dashboard", dashboardRoutes);
+// Error middleware
+app.use(notFound);
+app.use(errorHandler);
 // Home Route
 app.get("/", (req, res) => {
     res.send("🚀 SB Stocks Backend is Running Successfully...");
