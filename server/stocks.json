@@ -1,0 +1,182 @@
+[
+  {
+    "symbol": "TCS",
+    "companyName": "Tata Consultancy Services",
+    "sector": "IT",
+    "currentPrice": 3550,
+    "change": "+0.80%",
+    "today": "+₹28.00 today",
+    "color": "#0f766e"
+  },
+  {
+    "symbol": "INFY",
+    "companyName": "Infosys Limited",
+    "sector": "IT",
+    "currentPrice": 1625,
+    "change": "+1.15%",
+    "today": "+₹18.50 today",
+    "color": "#2563eb"
+  },
+  {
+    "symbol": "WIPRO",
+    "companyName": "Wipro Limited",
+    "sector": "IT",
+    "currentPrice": 555,
+    "change": "-0.42%",
+    "today": "-₹2.35 today",
+    "color": "#7c3aed"
+  },
+  {
+    "symbol": "HCLTECH",
+    "companyName": "HCL Technologies",
+    "sector": "IT",
+    "currentPrice": 1780,
+    "change": "+0.92%",
+    "today": "+₹16.20 today",
+    "color": "#0891b2"
+  },
+  {
+    "symbol": "TECHM",
+    "companyName": "Tech Mahindra",
+    "sector": "IT",
+    "currentPrice": 1495,
+    "change": "-0.35%",
+    "today": "-₹5.25 today",
+    "color": "#4f46e5"
+  },
+  {
+    "symbol": "RELIANCE",
+    "companyName": "Reliance Industries",
+    "sector": "Energy",
+    "currentPrice": 2980,
+    "change": "+1.42%",
+    "today": "+₹41.75 today",
+    "color": "#f59e0b"
+  },
+  {
+    "symbol": "HDFCBANK",
+    "companyName": "HDFC Bank",
+    "sector": "Banking",
+    "currentPrice": 1745,
+    "change": "+0.65%",
+    "today": "+₹11.30 today",
+    "color": "#dc2626"
+  },
+  {
+    "symbol": "ICICIBANK",
+    "companyName": "ICICI Bank",
+    "sector": "Banking",
+    "currentPrice": 1285,
+    "change": "+0.88%",
+    "today": "+₹11.25 today",
+    "color": "#7c3aed"
+  },
+  {
+    "symbol": "SBIN",
+    "companyName": "State Bank of India",
+    "sector": "Banking",
+    "currentPrice": 835,
+    "change": "-0.56%",
+    "today": "-₹4.70 today",
+    "color": "#0891b2"
+  },
+  {
+    "symbol": "AXISBANK",
+    "companyName": "Axis Bank",
+    "sector": "Banking",
+    "currentPrice": 1185,
+    "change": "+0.71%",
+    "today": "+₹8.40 today",
+    "color": "#9333ea"
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "companyName": "Kotak Mahindra Bank",
+    "sector": "Banking",
+    "currentPrice": 1845,
+    "change": "-0.28%",
+    "today": "-₹5.20 today",
+    "color": "#b91c1c"
+  },
+  {
+    "symbol": "ITC",
+    "companyName": "ITC Limited",
+    "sector": "FMCG",
+    "currentPrice": 445,
+    "change": "+0.36%",
+    "today": "+₹1.60 today",
+    "color": "#15803d"
+  },
+  {
+    "symbol": "HINDUNILVR",
+    "companyName": "Hindustan Unilever",
+    "sector": "FMCG",
+    "currentPrice": 2560,
+    "change": "-0.47%",
+    "today": "-₹12.10 today",
+    "color": "#ea580c"
+  },
+  {
+    "symbol": "NESTLEIND",
+    "companyName": "Nestle India",
+    "sector": "FMCG",
+    "currentPrice": 2495,
+    "change": "+0.55%",
+    "today": "+₹13.65 today",
+    "color": "#16a34a"
+  },
+  {
+    "symbol": "LT",
+    "companyName": "Larsen & Toubro",
+    "sector": "Infrastructure",
+    "currentPrice": 3860,
+    "change": "+1.08%",
+    "today": "+₹41.30 today",
+    "color": "#0ea5e9"
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "companyName": "Bharti Airtel",
+    "sector": "Telecom",
+    "currentPrice": 1725,
+    "change": "+0.81%",
+    "today": "+₹13.90 today",
+    "color": "#e11d48"
+  },
+  {
+    "symbol": "MARUTI",
+    "companyName": "Maruti Suzuki India",
+    "sector": "Automobile",
+    "currentPrice": 12450,
+    "change": "+0.43%",
+    "today": "+₹53.40 today",
+    "color": "#2563eb"
+  },
+  {
+    "symbol": "TATAMOTORS",
+    "companyName": "Tata Motors",
+    "sector": "Automobile",
+    "currentPrice": 725,
+    "change": "-1.10%",
+    "today": "-₹8.05 today",
+    "color": "#0f766e"
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "companyName": "Sun Pharmaceutical Industries",
+    "sector": "Pharmaceutical",
+    "currentPrice": 1850,
+    "change": "+0.62%",
+    "today": "+₹11.40 today",
+    "color": "#059669"
+  },
+  {
+    "symbol": "ADANIENT",
+    "companyName": "Adani Enterprises",
+    "sector": "Diversified",
+    "currentPrice": 3250,
+    "change": "+2.15%",
+    "today": "+₹68.40 today",
+    "color": "#f97316"
+  }
+]

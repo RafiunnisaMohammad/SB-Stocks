@@ -25,10 +25,35 @@ const stockSchema = new mongoose.Schema(
       min: 0,
     },
     sector: {
-      type: String,
-      default: "General",
-      trim: true,
-    },
+  type: String,
+  default: "General",
+  trim: true,
+},
+
+marketCap: {
+  type: String,
+  default: "Not Available",
+},
+
+pe: {
+  type: Number,
+  default: 0,
+},
+
+volume: {
+  type: String,
+  default: "Not Available",
+},
+
+high: {
+  type: Number,
+  default: 0,
+},
+
+low: {
+  type: Number,
+  default: 0,
+},
   },
   {
     timestamps: true,

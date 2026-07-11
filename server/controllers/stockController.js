@@ -3,7 +3,17 @@ const Stock = require("../models/Stock");
 // Add a new stock
 const addStock = async (req, res) => {
   try {
-    const { symbol, companyName, currentPrice, sector } = req.body;
+    const {
+  symbol,
+  companyName,
+  currentPrice,
+  sector,
+  marketCap,
+  pe,
+  volume,
+  high,
+  low,
+} = req.body;
 
     const stockExists = await Stock.findOne({ symbol });
 
@@ -14,12 +24,18 @@ const addStock = async (req, res) => {
     }
 
     const stock = await Stock.create({
-      symbol,
-      companyName,
-      currentPrice,
-      previousPrice: currentPrice,
-      sector,
-    });
+  symbol,
+  companyName,
+  currentPrice,
+  previousPrice: currentPrice,
+  sector,
+
+  marketCap,
+  pe,
+  volume,
+  high,
+  low,
+});
 
     res.status(201).json(stock);
 
@@ -100,10 +116,35 @@ const updateStockPrice = async (req, res) => {
       });
     }
 
-    stock.previousPrice = stock.currentPrice;
-    stock.currentPrice = req.body.currentPrice;
+    // Update previous price only if current price is changing
+if (req.body.currentPrice !== undefined) {
+  stock.previousPrice = stock.currentPrice;
+  stock.currentPrice = req.body.currentPrice;
+}
 
-    await stock.save();
+// Update other fields if provided
+if (req.body.companyName)
+  stock.companyName = req.body.companyName;
+
+if (req.body.sector)
+  stock.sector = req.body.sector;
+
+if (req.body.marketCap)
+  stock.marketCap = req.body.marketCap;
+
+if (req.body.pe !== undefined)
+  stock.pe = req.body.pe;
+
+if (req.body.volume)
+  stock.volume = req.body.volume;
+
+if (req.body.high !== undefined)
+  stock.high = req.body.high;
+
+if (req.body.low !== undefined)
+  stock.low = req.body.low;
+
+await stock.save();
 
     res.status(200).json(stock);
 
