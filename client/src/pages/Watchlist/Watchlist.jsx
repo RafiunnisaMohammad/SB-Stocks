@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./Watchlist.css";
 import { useNavigate } from "react-router-dom";
 
@@ -38,6 +39,14 @@ const Watchlist = () => {
 
   const [quantity, setQuantity] = useState(1);
 
+  const [buyLoading, setBuyLoading] = useState(false);
+
+  const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+});
+
+const [userName, setUserName] = useState("");
+
   // ==========================
   // NOTIFICATIONS
   // ==========================
@@ -53,111 +62,98 @@ const Watchlist = () => {
   // WATCHLIST DATA
   // ==========================
 
-  const [watchlist, setWatchlist] = useState([
-    {
-      id: 1,
-      symbol: "META",
-      company: "Meta Platforms",
-      sector: "Media",
-      price: 563.27,
-      change: "+2.18%",
-      today: "+$12.02 today",
-      color: "green",
-    },
-
-    {
-      id: 2,
-      symbol: "GOOGL",
-      company: "Alphabet Inc.",
-      sector: "Technology",
-      price: 163.9,
-      change: "-0.74%",
-      today: "-$1.22 today",
-      color: "red",
-    },
-
-    {
-      id: 3,
-      symbol: "NFLX",
-      company: "Netflix Inc.",
-      sector: "Entertainment",
-      price: 701.35,
-      change: "+1.05%",
-      today: "+$7.28 today",
-      color: "green",
-    },
-
-    {
-      id: 4,
-      symbol: "AMD",
-      company: "Advanced Micro Devices",
-      sector: "Semiconductor",
-      price: 158.7,
-      change: "-1.36%",
-      today: "-$2.19 today",
-      color: "red",
-    },
-
-    {
-      id: 5,
-      symbol: "DIS",
-      company: "Walt Disney",
-      sector: "Entertainment",
-      price: 96.12,
-      change: "+1.88%",
-      today: "+$1.78 today",
-      color: "green",
-    },
-  ]);
+  const [watchlist, setWatchlist] = useState([]);
 
   // ==========================
   // AVAILABLE STOCKS
   // ==========================
 
   const availableStocks = [
-    {
-      symbol: "AAPL",
-      color: "#111827",
-    },
-
-    {
-      symbol: "MSFT",
-      color: "#2563eb",
-    },
-
-    {
-      symbol: "NVDA",
-      color: "#16a34a",
-    },
-
-    {
-      symbol: "TSLA",
-      color: "#dc2626",
-    },
-
-    {
-      symbol: "AMZN",
-      color: "#f59e0b",
-    },
-
-    {
-      symbol: "JPM",
-      color: "#111827",
-    },
-
-    {
-      symbol: "KO",
-      color: "#dc2626",
-    },
-  ];
+  { symbol: "TCS", color: "#2563eb" },
+  { symbol: "WIPRO", color: "#16a34a" },
+];
 
   // ==========================
   // FUNCTIONS
   // ==========================
 
-  const removeStock = (id) => {
-    setWatchlist(watchlist.filter((item) => item.id !== id));
-  };
+const fetchWatchlist = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/watchlist",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setWatchlist(data);
+  } catch (err) {
+  alert(err.response?.data?.message || "Unable to load watchlist");
+}
+  
+};
+
+const fetchDashboard = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/dashboard",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setDashboardData(data);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/auth/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUserName(data.name);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+  const removeStock = async (symbol) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    await axios.delete(
+      `http://localhost:5000/api/watchlist/${symbol}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    await fetchWatchlist();
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Unable to remove stock");
+  }
+};
 
   const openBuyModal = (stock) => {
     setSelectedStock(stock);
@@ -165,14 +161,75 @@ const Watchlist = () => {
     setShowBuyModal(true);
   };
 
-  const confirmBuy = () => {
+  const addToWatchlist = async (symbol) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    await axios.post(
+      "http://localhost:5000/api/watchlist",
+      {
+        symbol,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    fetchWatchlist();
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Something went wrong");
+  }
+};
+
+const confirmBuy = async () => {
+  try {
+    setBuyLoading(true);
+
+    const token = localStorage.getItem("token");
+
+    await axios.post(
+      "http://localhost:5000/api/trade/buy",
+      {
+        symbol: selectedStock.symbol,
+        quantity,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    await fetchDashboard();
+    await fetchWatchlist();
+
     setShowBuyModal(false);
     setShowSuccessModal(true);
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Something went wrong");
+  } finally {
+    setBuyLoading(false);
+  }
+};
+  const totalPrice = selectedStock
+  ? (selectedStock.currentPrice * quantity).toFixed(2)
+  : 0;
+
+    useEffect(() => {
+  const loadData = async () => {
+    await Promise.all([
+      fetchWatchlist(),
+      fetchDashboard(),
+      fetchProfile(),
+    ]);
   };
 
-  const totalPrice = selectedStock
-    ? (selectedStock.price * quantity).toFixed(2)
-    : 0;
+  loadData();
+}, []);
 
   return (
     <div className="watchlistPage">
@@ -224,7 +281,13 @@ const Watchlist = () => {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
+        <button
+  className="logoutBtn"
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
           <FaSignOutAlt />
           Logout
         </button>
@@ -243,7 +306,7 @@ const Watchlist = () => {
           </div>
 
           <div className="topRight">
-            <div className="wallet">₹42,580.44</div>
+            <div className="wallet">₹{(dashboardData.balance || 0).toLocaleString()}</div>
 
             {/* Notifications */}
 
@@ -272,7 +335,7 @@ const Watchlist = () => {
                 onClick={() => setShowProfile(!showProfile)}
               />
 
-              <span>Sam Blake</span>
+              <span>{userName}</span>
 
               {showProfile && (
                 <div className="profileBox">
@@ -280,7 +343,10 @@ const Watchlist = () => {
 
                   <p onClick={() => navigate("/settings")}>Settings</p>
 
-                  <p onClick={() => navigate("/login")}>Logout</p>
+                  <p onClick={() => {
+  localStorage.removeItem("token");
+  navigate("/login");
+}}>Logout</p>
                 </div>
               )}
             </div>
@@ -302,18 +368,21 @@ const Watchlist = () => {
 
           <div className="addStocks">
             {availableStocks.map((stock, index) => (
-              <button key={index} className="addStockBtn">
+              <button
+  key={index}
+  className="addStockBtn"
+  onClick={() => addToWatchlist(stock.symbol)}
+>
                 <span
-                  className="stockCircle"
-                  style={{
-                    background: stock.color,
-                  }}
-                >
-                  {stock.symbol.substring(0, 2)}
-                </span>
+  className="stockCircle"
+  style={{
+    background: stock.color,
+  }}
+>
+  {stock.symbol.substring(0, 2)}
+</span>
 
                 {stock.symbol}
-
                 <FaPlus />
               </button>
             ))}
@@ -323,44 +392,55 @@ const Watchlist = () => {
         {/* ================= WATCHLIST GRID ================= */}
 
         <div className="watchGrid">
-          {watchlist.map((stock) => (
-            <div className="watchCard" key={stock.id}>
+          {watchlist.map((item) => (
+            <div className="watchCard" key={item._id}>
               {/* Remove Button */}
 
               <button
                 className="removeBtn"
-                onClick={() => removeStock(stock.id)}
+                onClick={() => removeStock(item.stock.symbol)}
               >
                 <FaTimes />
               </button>
 
               {/* Stock Logo */}
 
-              <div className="stockAvatar" style={{ background: stock.color }}>
-                {stock.symbol.substring(0, 2)}
+              <div
+  className="stockAvatar"
+  style={{ background: item.stock.color }}
+>
+                {item.stock.symbol.substring(0, 2)}
               </div>
 
               {/* Company */}
 
-              <h3>{stock.company}</h3>
+              <h3>{item.stock.companyName}</h3>
 
-              <p className="symbol">{stock.symbol}</p>
+              <p className="symbol">{item.stock.symbol}</p>
 
-              <span className="sector">{stock.sector}</span>
+              <span className="sector">{item.stock.sector}</span>
 
               {/* Price */}
 
-              <h2 className="price">${stock.price}</h2>
+              <h2 className="price">₹{item.stock.currentPrice.toLocaleString()}</h2>
 
               {/* Today's Change */}
 
-              <p className={stock.change.startsWith("+") ? "green" : "red"}>
-                {stock.change}
-              </p>
+              <p
+  className={
+    item.stock.change.startsWith("+") ? "green" : "red"
+  }
+>
+  {item.stock.change}
+</p>
 
-              <small className={stock.color === "green" ? "green" : "red"}>
-                {stock.today}
-              </small>
+              <small
+  className={
+    item.stock.color === "green" ? "green" : "red"
+  }
+>
+  {item.stock.today}
+</small>
 
               {/* Mini Chart */}
 
@@ -369,13 +449,17 @@ const Watchlist = () => {
               {/* Buttons */}
 
               <div className="cardButtons">
-                <button className="buyBtn" onClick={() => openBuyModal(stock)}>
+                <button
+  className="buyBtn"
+  onClick={() => openBuyModal(item.stock)}
+  disabled={buyLoading}
+>
                   Buy
                 </button>
 
                 <button
                   className="detailsBtn"
-                  onClick={() => navigate(`/stockdetails/${stock.symbol}`)}
+                  onClick={() => navigate(`/stockdetails/${item.stock.symbol}`)}
                 >
                   Details
                 </button>
@@ -392,28 +476,34 @@ const Watchlist = () => {
               <h2>Buy {selectedStock.symbol}</h2>
 
               <p>
-                Company :<strong> {selectedStock.company}</strong>
+                Company :<strong> {selectedStock.companyName}</strong>
               </p>
 
               <p>
-                Price :<strong>${selectedStock.price}</strong>
+                Price :<strong>₹{selectedStock.currentPrice.toLocaleString()}</strong>
               </p>
 
               <label>Quantity</label>
 
               <input
-                type="number"
-                min="1"
-                value={quantity}
-                onChange={(e) => setQuantity(Number(e.target.value))}
-              />
+  type="number"
+  min="1"
+  value={quantity}
+  onChange={(e) =>
+    setQuantity(Math.max(1, Number(e.target.value)))
+  }
+/>
 
-              <h3>Total : ${totalPrice}</h3>
+              <h3>Total : ₹{totalPrice}</h3>
 
               <div className="modalButtons">
-                <button className="confirmBtn" onClick={confirmBuy}>
-                  Confirm Buy
-                </button>
+                <button
+  className="confirmBtn"
+  onClick={confirmBuy}
+  disabled={buyLoading}
+>
+  {buyLoading ? "Buying..." : "Confirm Buy"}
+</button>
 
                 <button
                   className="cancelBtn"
@@ -440,11 +530,11 @@ const Watchlist = () => {
                   {quantity} share{quantity > 1 ? "s" : ""}
                 </strong>{" "}
                 of
-                <strong> {selectedStock?.company}</strong>
+                <strong> {selectedStock?.companyName}</strong>
               </p>
 
               <p>
-                Total Paid :<strong> ${totalPrice}</strong>
+                Total Paid :<strong> ₹{totalPrice}</strong>
               </p>
 
               <button

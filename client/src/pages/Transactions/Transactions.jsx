@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import axios from "axios";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Transaction.css";
 
@@ -15,91 +16,17 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
-const transactionsData = [
-  {
-    id: "TX-10842",
-
-    symbol: "AAPL",
-
-    company: "Apple Inc.",
-
-    type: "BUY",
-
-    qty: 20,
-
-    price: 198.5,
-
-    total: 3970.0,
-
-    date: "2026-06-28",
-
-    status: "Completed",
-  },
-
-  {
-    id: "TX-10839",
-
-    symbol: "NVDA",
-
-    company: "NVIDIA",
-
-    type: "BUY",
-
-    qty: 60,
-
-    price: 102.3,
-
-    total: 6138.0,
-
-    date: "2026-06-24",
-
-    status: "Completed",
-  },
-
-  {
-    id: "TX-10833",
-
-    symbol: "TSLA",
-
-    company: "Tesla",
-
-    type: "SELL",
-
-    qty: 10,
-
-    price: 268.9,
-
-    total: 2689.0,
-
-    date: "2026-06-20",
-
-    status: "Completed",
-  },
-
-  {
-    id: "TX-10827",
-
-    symbol: "MSFT",
-
-    company: "Microsoft",
-
-    type: "BUY",
-
-    qty: 15,
-
-    price: 398.1,
-
-    total: 5971.5,
-
-    date: "2026-06-14",
-
-    status: "Completed",
-  },
-];
 
 export default function Transaction() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+
+  const [transactions, setTransactions] = useState([]);
+const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+});
+
+const [userName, setUserName] = useState("");
 
   const [activeTab, setActiveTab] = useState("ALL");
 
@@ -114,6 +41,72 @@ export default function Transaction() {
 
     "TSLA sold successfully",
   ];
+
+  const fetchTransactions = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/trade/transactions",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setTransactions(data);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const fetchDashboard = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/dashboard",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setDashboardData(data);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/auth/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUserName(data.name);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+useEffect(() => {
+  fetchTransactions();
+  fetchDashboard();
+  fetchProfile();
+}, []);
 
   return (
     <div className="appShell">
@@ -163,7 +156,13 @@ export default function Transaction() {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
+        <button
+  className="logoutBtn"
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
           <FaSignOutAlt />
           Logout
         </button>
@@ -191,7 +190,9 @@ export default function Transaction() {
             {/* RIGHT SIDE */}
 
             <div className="topRight">
-              <div className="wallet">₹42,580.44</div>
+              <div className="wallet">
+  ₹{dashboardData.balance}
+</div>
 
               {/* NOTIFICATIONS */}
 
@@ -220,7 +221,7 @@ export default function Transaction() {
                   onClick={() => setShowProfile(!showProfile)}
                 />
 
-                <span>Sam Blake</span>
+                <span>{userName}</span>
 
                 {showProfile && (
                   <div className="profileBox">
@@ -228,7 +229,14 @@ export default function Transaction() {
 
                     <p>Settings</p>
 
-                    <p>Logout</p>
+                    <p
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
+  Logout
+</p>
                   </div>
                 )}
               </div>
@@ -295,39 +303,40 @@ export default function Transaction() {
               </thead>
 
               <tbody>
-                {transactionsData
+                {transactions
 
                   .filter((tx) => {
                     const matchesSearch =
-                      tx.symbol
+                      tx.stock.symbol
 
                         .toLowerCase()
 
                         .includes(searchTerm.toLowerCase()) ||
-                      tx.id.toLowerCase().includes(searchTerm.toLowerCase());
+                      tx._id.toLowerCase().includes(searchTerm.toLowerCase());
 
                     const matchesTab =
-                      activeTab === "ALL" || tx.type === activeTab;
+  activeTab === "ALL" ||
+  tx.transactionType === activeTab;
 
                     return matchesSearch && matchesTab;
                   })
 
                   .map((tx) => (
-                    <tr key={tx.id}>
+                    <tr key={tx._id}>
                       {/* ORDER ID */}
 
-                      <td>{tx.id}</td>
+                      <td>TX-{tx._id.slice(-8).toUpperCase()}</td>
 
                       {/* STOCK */}
 
                       <td>
                         <div className="stockCell">
-                          <div className="logo">{tx.symbol.charAt(0)}</div>
+                          <div className="logo">{tx.stock.symbol.charAt(0)}</div>
 
                           <div>
-                            <h4>{tx.symbol}</h4>
+                            <h4>{tx.stock.symbol}</h4>
 
-                            <p>{tx.company}</p>
+                            <p>{tx.stock.companyName}</p>
                           </div>
                         </div>
                       </td>
@@ -335,32 +344,34 @@ export default function Transaction() {
                       {/* TYPE */}
 
                       <td>
-                        <span className={`type ${tx.type.toLowerCase()}`}>
-                          {tx.type}
+                        <span className={`type ${tx.transactionType.toLowerCase()}`}>
+                          {tx.transactionType}
                         </span>
                       </td>
 
                       {/* QTY */}
 
-                      <td>{tx.qty}</td>
+                      <td>{tx.quantity}</td>
 
                       {/* PRICE */}
 
-                      <td>${tx.price.toFixed(2)}</td>
+                      <td>₹{tx.price.toFixed(2)}</td>
 
                       {/* TOTAL */}
 
-                      <td>${tx.total.toLocaleString()}</td>
+                      <td>₹{tx.totalAmount.toLocaleString(undefined, {
+  maximumFractionDigits: 2,
+})}</td>
 
                       {/* DATE */}
 
-                      <td>{tx.date}</td>
+                      <td>{new Date(tx.createdAt).toLocaleDateString()}</td>
 
                       {/* STATUS */}
 
                       <td>
-                        <span className={`status ${tx.status.toLowerCase()}`}>
-                          {tx.status}
+                        <span className="status completed">
+                          Completed
                         </span>
                       </td>
                     </tr>

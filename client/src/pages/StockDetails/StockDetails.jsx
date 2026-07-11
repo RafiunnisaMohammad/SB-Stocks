@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./StockDetails.css";
 
 import { useNavigate, useParams } from "react-router-dom";
@@ -23,6 +24,16 @@ const StockDetails = () => {
   const navigate = useNavigate();
 
   const { symbol } = useParams();
+
+  const [stock, setStock] = useState(null);
+
+const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+});
+
+const [userName, setUserName] = useState("");
+
+  
 
   // ===============================
   // POPUP STATES
@@ -49,116 +60,156 @@ const StockDetails = () => {
   // SAMPLE STOCK DATABASE
   // ===============================
 
-  const stockDatabase = [
-    {
-      symbol: "AAPL",
-      company: "Apple Inc.",
-      sector: "Technology",
-      price: 229.81,
-      change: "+3.21%",
-      marketCap: "$3.42T",
-      pe: "34.5",
-      volume: "61.8M",
-      high: "$231.45",
-      low: "$224.70",
-      about:
-        "Apple designs and manufactures smartphones, laptops, tablets and software services. It is one of the world's largest technology companies.",
-    },
-
-    {
-      symbol: "NVDA",
-      company: "NVIDIA",
-      sector: "Semiconductor",
-      price: 156.7,
-      change: "+5.94%",
-      marketCap: "$3.82T",
-      pe: "58.2",
-      volume: "72.4M",
-      high: "$159.30",
-      low: "$151.12",
-      about:
-        "NVIDIA develops GPUs and AI computing platforms powering gaming, data centers and artificial intelligence applications.",
-    },
-
-    {
-      symbol: "TSLA",
-      company: "Tesla",
-      sector: "Automotive",
-      price: 241.44,
-      change: "-2.81%",
-      marketCap: "$780B",
-      pe: "121.3",
-      volume: "89.2M",
-      high: "$248.60",
-      low: "$238.10",
-      about:
-        "Tesla designs electric vehicles, batteries and renewable energy solutions with a strong focus on autonomous driving.",
-    },
-
-    {
-      symbol: "MSFT",
-      company: "Microsoft",
-      sector: "Technology",
-      price: 515.27,
-      change: "+2.74%",
-      marketCap: "$3.71T",
-      pe: "38.4",
-      volume: "33.6M",
-      high: "$519.80",
-      low: "$509.20",
-      about:
-        "Microsoft develops Windows, Azure Cloud, Office 365 and AI technologies serving businesses and consumers worldwide.",
-    },
-
-    {
-      symbol: "AMZN",
-      company: "Amazon",
-      sector: "E-Commerce",
-      price: 218.56,
-      change: "+1.42%",
-      marketCap: "$2.34T",
-      pe: "49.7",
-      volume: "42.7M",
-      high: "$221.05",
-      low: "$214.80",
-      about:
-        "Amazon is a global leader in e-commerce, cloud computing and digital entertainment services.",
-    },
-
-    {
-      symbol: "META",
-      company: "Meta Platforms",
-      sector: "Media",
-      price: 782.15,
-      change: "+2.91%",
-      marketCap: "$1.97T",
-      pe: "31.4",
-      volume: "18.5M",
-      high: "$789.60",
-      low: "$770.20",
-      about:
-        "Meta owns Facebook, Instagram, WhatsApp and develops AI and virtual reality technologies.",
-    },
-  ];
+  
 
   // ===============================
   // FIND SELECTED STOCK
   // ===============================
 
-  const stock =
-    stockDatabase.find((item) => item.symbol === symbol) || stockDatabase[0];
 
   // ===============================
   // QUANTITY
   // ===============================
 
+  useEffect(() => {
+  const fetchStock = async () => {
+    try {
+      const { data } = await axios.get(
+        `http://localhost:5000/api/stocks/${symbol}`
+      );
+
+      setStock(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const fetchDashboard = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const { data } = await axios.get(
+        "http://localhost:5000/api/dashboard",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setDashboardData(data);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const fetchProfile = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const { data } = await axios.get(
+        "http://localhost:5000/api/auth/profile",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setUserName(data.name);
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  fetchStock();
+  fetchDashboard();
+  fetchProfile();
+}, [symbol]);
+
+const buyStock = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.post(
+      "http://localhost:5000/api/trade/buy",
+      {
+        symbol: stock.symbol,
+        quantity,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    alert(data.message);
+
+    setDashboardData((prev) => ({
+      ...prev,
+      balance: data.remainingBalance,
+    }));
+
+    setShowBuyModal(false);
+    setShowSuccessModal(true);
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Buy failed");
+  }
+};
+
+const sellStock = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.post(
+      "http://localhost:5000/api/trade/sell",
+      {
+        symbol: stock.symbol,
+        quantity,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    alert(data.message);
+
+    setDashboardData((prev) => ({
+      ...prev,
+      balance: data.remainingBalance,
+    }));
+
+    setShowSellModal(false);
+    setShowSuccessModal(true);
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Sell failed");
+  }
+};
+
+const handleLogout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userInfo");
+  navigate("/login");
+};
+
   const [quantity, setQuantity] = useState(1);
 
-  const totalAmount = (stock.price * quantity).toFixed(2);
+ const totalAmount = stock
+  ? (stock.currentPrice * quantity).toFixed(2)
+  : 0;
 
   // ======================================
   // JSX START
   // ======================================
+
+  if (!stock) {
+  return <h2 style={{ padding: "30px" }}>Loading...</h2>;
+}
 
   return (
     <div className="stockDetails">
@@ -224,10 +275,10 @@ const StockDetails = () => {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
-          <FaSignOutAlt />
-          Logout
-        </button>
+        <button className="logoutBtn" onClick={handleLogout}>
+  <FaSignOutAlt />
+  Logout
+</button>
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
@@ -247,7 +298,7 @@ const StockDetails = () => {
           <div className="topRight">
             <div className="wallet">
               <FaWallet />
-              ₹42,580.44
+              ₹{dashboardData.balance}
             </div>
 
             {/* Notification */}
@@ -277,7 +328,7 @@ const StockDetails = () => {
                 onClick={() => setShowProfile(!showProfile)}
               />
 
-              <span>Sam Blake</span>
+              <span>{userName}</span>
 
               {showProfile && (
                 <div className="profileBox">
@@ -289,9 +340,9 @@ const StockDetails = () => {
                     Settings
                   </button>
 
-                  <button type="button" onClick={() => navigate("/login")}>
-                    Logout
-                  </button>
+                  <button type="button" onClick={handleLogout}>
+  Logout
+</button>
                 </div>
               )}
             </div>
@@ -306,7 +357,7 @@ const StockDetails = () => {
             <div className="companyLogo">{stock.symbol}</div>
 
             <div>
-              <h1>{stock.company}</h1>
+              <h1>{stock.companyName}</h1>
 
               <p>
                 {stock.symbol} • {stock.sector}
@@ -315,10 +366,26 @@ const StockDetails = () => {
           </div>
 
           <div className="companyRight">
-            <h1>${stock.price}</h1>
+            <h1>₹{stock.currentPrice}</h1>
 
-            <p className={stock.change.includes("+") ? "gain" : "loss"}>
-              {stock.change} Today
+            <p className={
+  stock.currentPrice >= stock.previousPrice
+    ? "gain"
+    : "loss"
+}>
+              {stock.currentPrice > stock.previousPrice
+  ? `▲ +${(
+      ((stock.currentPrice - stock.previousPrice) /
+        stock.previousPrice) *
+      100
+    ).toFixed(2)}% Today`
+  : stock.currentPrice < stock.previousPrice
+  ? `▼ ${(
+      ((stock.previousPrice - stock.currentPrice) /
+        stock.previousPrice) *
+      100
+    ).toFixed(2)}% Today`
+  : "0.00% Today"}
             </p>
           </div>
         </div>
@@ -400,7 +467,9 @@ const StockDetails = () => {
         <div className="aboutCard">
           <h2>About Company</h2>
 
-          <p>{stock.about}</p>
+          <p>
+  {stock.companyName} operates in the {stock.sector} sector.
+</p>
         </div>
         {/* ==========================================
               BUY MODAL
@@ -411,9 +480,9 @@ const StockDetails = () => {
             <div className="tradeModal">
               <h2>Buy Stock</h2>
 
-              <h3>{stock.company}</h3>
+              <h3>{stock.companyName}</h3>
 
-              <p>Current Price : ${stock.price}</p>
+              <p>Current Price : ₹{stock.currentPrice}</p>
 
               <div className="quantityBox">
                 <button
@@ -427,7 +496,7 @@ const StockDetails = () => {
                 <button onClick={() => setQuantity(quantity + 1)}>+</button>
               </div>
 
-              <h3>Total : ${totalAmount}</h3>
+              <h3>Total : ₹{totalAmount}</h3>
 
               <div className="modalButtons">
                 <button
@@ -439,11 +508,7 @@ const StockDetails = () => {
 
                 <button
                   className="confirmBtn"
-                  onClick={() => {
-                    setShowBuyModal(false);
-
-                    setShowSuccessModal(true);
-                  }}
+                  onClick={buyStock}
                 >
                   Confirm Buy
                 </button>
@@ -461,9 +526,9 @@ const StockDetails = () => {
             <div className="tradeModal">
               <h2>Sell Stock</h2>
 
-              <h3>{stock.company}</h3>
+              <h3>{stock.companyName}</h3>
 
-              <p>Current Price : ${stock.price}</p>
+              <p>Current Price : ₹{stock.currentPrice}</p>
 
               <div className="quantityBox">
                 <button
@@ -477,7 +542,7 @@ const StockDetails = () => {
                 <button onClick={() => setQuantity(quantity + 1)}>+</button>
               </div>
 
-              <h3>Total : ${totalAmount}</h3>
+              <h3>Total : ₹{totalAmount}</h3>
 
               <div className="modalButtons">
                 <button
@@ -489,11 +554,7 @@ const StockDetails = () => {
 
                 <button
                   className="sellConfirmBtn"
-                  onClick={() => {
-                    setShowSellModal(false);
-
-                    setShowSuccessModal(true);
-                  }}
+                  onClick={sellStock}
                 >
                   Confirm Sell
                 </button>

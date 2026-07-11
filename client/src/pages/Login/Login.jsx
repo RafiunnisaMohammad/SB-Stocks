@@ -1,17 +1,44 @@
 import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
-
+import { useState } from "react";
+import axios from "axios";
 function Login() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [loading, setLoading] = useState(false);
+const [error, setError] = useState("");
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  const handleLogin = async (e) => {
+  e.preventDefault();
 
-    // Later connect this with backend authentication
+  try {
+    setLoading(true);
+    setError("");
+
+    const { data } = await axios.post(
+      "http://localhost:5000/api/auth/login",
+      {
+        email,
+        password,
+      }
+    );
+
+    localStorage.setItem("userInfo", JSON.stringify(data));
+    localStorage.setItem("token", data.token);
+
     alert("Login Successful!");
 
     navigate("/dashboard");
-  };
+
+  } catch (err) {
+    setError(
+      err.response?.data?.message || "Login failed"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="login-page">
@@ -26,15 +53,32 @@ function Login() {
           <h1>Welcome Back</h1>
 
           <p>Sign in to continue trading on SB Stocks.</p>
+          {error && (
+  <p style={{ color: "red", marginBottom: "10px" }}>
+    {error}
+  </p>
+)}
 
           <form onSubmit={handleLogin}>
             <label htmlFor="email">Email</label>
 
-            <input type="email" placeholder="you@example.com" required />
+            <input
+  type="email"
+  placeholder="you@example.com"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  required
+/>
 
             <label htmlFor="password">Password</label>
 
-            <input type="password" placeholder="••••••••" required />
+            <input
+  type="password"
+  placeholder="••••••••"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  required
+/>
 
             <div className="login-options">
               <label className="remember">
@@ -46,9 +90,13 @@ function Login() {
               </Link>
             </div>
 
-            <button className="login-btn" type="submit">
-              Login
-            </button>
+            <button
+  className="login-btn"
+  type="submit"
+  disabled={loading}
+>
+  {loading ? "Logging in..." : "Login"}
+</button>
           </form>
 
           <div className="divider">

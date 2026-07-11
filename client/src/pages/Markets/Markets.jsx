@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./Markets.css";
 import { useNavigate } from "react-router-dom";
 
@@ -37,6 +38,76 @@ const Markets = () => {
   const [showNotifications, setShowNotifications] = useState(false);
 
   const [showProfile, setShowProfile] = useState(false);
+  const [stocks, setStocks] = useState([]);
+  const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+});
+
+const [userName, setUserName] = useState("");
+
+  useEffect(() => {
+  const fetchStocks = async () => {
+    try {
+      const { data } = await axios.get(
+        "http://localhost:5000/api/stocks"
+      );
+
+      setStocks(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const fetchDashboard = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const { data } = await axios.get(
+        "http://localhost:5000/api/dashboard",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setDashboardData(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const fetchProfile = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const { data } = await axios.get(
+        "http://localhost:5000/api/auth/profile",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setUserName(data.name);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  fetchStocks();
+  fetchDashboard();
+  fetchProfile();
+}, []);
+
+const handleLogout = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("userInfo");
+  navigate("/login");
+};
+
+ 
 
   // ===========================
   // SAMPLE NOTIFICATIONS
@@ -53,127 +124,43 @@ const Markets = () => {
   // SAMPLE STOCK DATA
   // ===========================
 
-  const stocks = [
-    {
-      id: 1,
-      symbol: "AAPL",
-      company: "Apple Inc.",
-      sector: "Technology",
-      category: "Top Gainer",
-      price: 229.81,
-      change: "+3.21%",
-    },
-
-    {
-      id: 2,
-      symbol: "NVDA",
-      company: "NVIDIA",
-      sector: "Semiconductor",
-      category: "Trending",
-      price: 156.7,
-      change: "+5.94%",
-    },
-
-    {
-      id: 3,
-      symbol: "TSLA",
-      company: "Tesla",
-      sector: "Automotive",
-      category: "Top Loser",
-      price: 241.44,
-      change: "-2.81%",
-    },
-
-    {
-      id: 4,
-      symbol: "AMZN",
-      company: "Amazon",
-      sector: "E-Commerce",
-      category: "Trending",
-      price: 218.56,
-      change: "+1.42%",
-    },
-
-    {
-      id: 5,
-      symbol: "NFLX",
-      company: "Netflix",
-      sector: "Entertainment",
-      category: "Top Gainer",
-      price: 1198.35,
-      change: "+4.30%",
-    },
-
-    {
-      id: 6,
-      symbol: "JPM",
-      company: "JPMorgan Chase",
-      sector: "Banking",
-      category: "Trending",
-      price: 296.8,
-      change: "+1.17%",
-    },
-
-    {
-      id: 7,
-      symbol: "META",
-      company: "Meta",
-      sector: "Media",
-      category: "Top Gainer",
-      price: 782.15,
-      change: "+2.91%",
-    },
-
-    {
-      id: 8,
-      symbol: "PG",
-      company: "Procter & Gamble",
-      sector: "Consumer",
-      category: "Top Loser",
-      price: 158.42,
-      change: "-1.83%",
-    },
-
-    {
-      id: 9,
-      symbol: "MSFT",
-      company: "Microsoft",
-      sector: "Technology",
-      category: "Trending",
-      price: 515.27,
-      change: "+2.74%",
-    },
-
-    {
-      id: 10,
-      symbol: "AMD",
-      company: "AMD",
-      sector: "Semiconductor",
-      category: "Top Gainer",
-      price: 182.6,
-      change: "+4.12%",
-    },
-  ];
+  
   // ===========================
   // FILTER LOGIC
   // ===========================
 
-  const filteredStocks = stocks.filter((stock) => {
-    // Search Filter
-    const matchesSearch =
-      stock.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      stock.symbol.toLowerCase().includes(searchTerm.toLowerCase());
+ const filteredStocks = stocks.filter((stock) => {
+  // Search
+  const matchesSearch =
+    stock.companyName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    stock.symbol.toLowerCase().includes(searchTerm.toLowerCase());
 
-    // Sector Filter
-    const matchesSector =
-      selectedSector === "All" || stock.sector === selectedSector;
+  // Sector
+  const matchesSector =
+    selectedSector === "All" || stock.sector === selectedSector;
 
-    // Category Filter
-    const matchesCategory =
-      selectedCategory === "All Stocks" || stock.category === selectedCategory;
+  // Category
+  let matchesCategory = true;
 
-    return matchesSearch && matchesSector && matchesCategory;
-  });
+  switch (selectedCategory) {
+    case "Top Gainer":
+      matchesCategory = stock.currentPrice > stock.previousPrice;
+      break;
+
+    case "Top Loser":
+      matchesCategory = stock.currentPrice < stock.previousPrice;
+      break;
+
+    case "Trending":
+      matchesCategory = stock.currentPrice !== stock.previousPrice;
+      break;
+
+    default:
+      matchesCategory = true;
+  }
+
+  return matchesSearch && matchesSector && matchesCategory;
+});
 
   // ===========================
   // START JSX
@@ -229,10 +216,10 @@ const Markets = () => {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
-          <FaSignOutAlt />
-          Logout
-        </button>
+        <button className="logoutBtn" onClick={handleLogout}>
+  <FaSignOutAlt />
+  Logout
+</button>
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
@@ -252,7 +239,7 @@ const Markets = () => {
           </div>
 
           <div className="topRight">
-            <div className="wallet">₹42,580.44</div>
+            <div className="wallet">₹{dashboardData.balance}</div>
 
             <div className="notification">
               <FaBell
@@ -277,15 +264,14 @@ const Markets = () => {
                 onClick={() => setShowProfile(!showProfile)}
               />
 
-              <span>Sam Blake</span>
-
+              <span>{userName}</span>
               {showProfile && (
                 <div className="profileBox">
                   <p onClick={() => navigate("/profile")}>My Profile</p>
 
                   <p onClick={() => navigate("/settings")}>Settings</p>
 
-                  <p onClick={() => navigate("/login")}>Logout</p>
+                 <p onClick={handleLogout}>Logout</p>
                 </div>
               )}
             </div>
@@ -315,26 +301,23 @@ const Markets = () => {
           {/* Sector Buttons */}
 
           <div className="sectorButtons">
-            {[
-              "All",
-              "Technology",
-              "Semiconductor",
-              "Automotive",
-              "E-Commerce",
-              "Entertainment",
-              "Banking",
-              "Media",
-              "Consumer",
-            ].map((sector) => (
-              <button
-                key={sector}
-                className={selectedSector === sector ? "active" : ""}
-                onClick={() => setSelectedSector(sector)}
-              >
-                {sector}
-              </button>
-            ))}
-          </div>
+  {[
+    "All",
+    "IT",
+    "Banking",
+    "Pharma",
+    "Auto", 
+    "FMCG",
+  ].map((sector) => (
+    <button
+      key={sector}
+      className={selectedSector === sector ? "active" : ""}
+      onClick={() => setSelectedSector(sector)}
+    >
+      {sector}
+    </button>
+  ))}
+</div>
         </div>
         {/* ================= CATEGORY BUTTONS ================= */}
         <div className="categoryButtons">
@@ -381,7 +364,7 @@ const Markets = () => {
           ) : (
             filteredStocks.map((stock) => (
               <div
-                key={stock.id}
+                key={stock._id}
                 className="stockCard"
                 onClick={() => navigate(`/StockDetails/${stock.symbol}`)}
               >
@@ -389,16 +372,31 @@ const Markets = () => {
                   <div className="stockLogo">{stock.symbol[0]}</div>
 
                   <div
-                    className={`stockChange ${
-                      stock.change.startsWith("+") ? "green" : "red"
-                    }`}
-                  >
-                    {stock.change}
-                  </div>
+  className={`stockChange ${
+    stock.currentPrice >= stock.previousPrice ? "green" : "red"
+  }`}
+>
+  {stock.currentPrice > stock.previousPrice
+    ? `▲ +${(
+        ((stock.currentPrice - stock.previousPrice) /
+          stock.previousPrice) *
+        100
+      ).toFixed(2)}%`
+    : stock.currentPrice < stock.previousPrice
+    ? `▼ ${(
+        ((stock.previousPrice - stock.currentPrice) /
+          stock.previousPrice) *
+        100
+      ).toFixed(2)}%`
+    : "0.00%"}
+</div>
                 </div>
-                <h3 className="companyName">{stock.company}</h3>
+                <h3 className="companyName">{stock.companyName}</h3>
                 <p className="companySymbol">{stock.symbol}</p>
-                <h2 className="stockPrice">${stock.price}</h2>
+                <>
+  <h2 className="stockPrice">₹{stock.currentPrice}</h2>
+  <small>Prev: ₹{stock.previousPrice}</small>
+</>
                 <div className="miniChart">📈</div>
                 <div className="cardFooter">
                   <span className="sectorBadge">{stock.sector}</span>

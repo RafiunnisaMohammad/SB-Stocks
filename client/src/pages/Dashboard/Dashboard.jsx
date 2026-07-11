@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
 import logo from "../../assets/logo/logo.png";
@@ -20,12 +21,44 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
+const [showProfile, setShowProfile] = useState(false);
+
+  const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+  portfolioValue: 0,
+  totalHoldings: 0,
+  totalTransactions: 0,
+});
+
+useEffect(() => {
+  const fetchDashboard = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const { data } = await axios.get(
+        "http://localhost:5000/api/dashboard",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setDashboardData(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  fetchDashboard();
+}, []);
 
   const handleLogout = () => {
-    // simple logout handler - adjust as needed
-    navigate("/login");
-  };
+  localStorage.removeItem("token");
+  localStorage.removeItem("userInfo");
+
+  navigate("/login");
+};
 
   const notifications = [
     "Apple stock increased 5%",
@@ -144,7 +177,7 @@ const Dashboard = () => {
             <div className="wallet">
               <FaWallet />
 
-              <span>$42,580.44</span>
+              <span>₹{dashboardData.balance}</span>
             </div>
 
             {/* Notification */}
@@ -209,7 +242,7 @@ const Dashboard = () => {
           <div className="card">
             <p>Virtual Wallet</p>
 
-            <h2>$42,580.44</h2>
+            <h2>₹{dashboardData.balance}</h2>
 
             <span>Available Cash</span>
           </div>
@@ -217,25 +250,25 @@ const Dashboard = () => {
           <div className="card">
             <p>Portfolio Value</p>
 
-            <h2>$44,031.50</h2>
+            <h2>₹{dashboardData.portfolioValue}</h2>
 
             <span>Invested Value</span>
           </div>
 
           <div className="card">
-            <p>Total P/L</p>
+            <p>Total Holdings</p>
 
-            <h2 className="green">+$6,108.00</h2>
+<h2>{dashboardData.totalHoldings}</h2>
 
-            <span>+16.11%</span>
+<span>Stocks Owned</span>
           </div>
 
           <div className="card">
-            <p>Today's P/L</p>
+            <p>Total Transactions</p>
 
-            <h2 className="green">+$1,284.00</h2>
+<h2>{dashboardData.totalTransactions}</h2>
 
-            <span>+1.02%</span>
+<span>Completed Trades</span>
           </div>
         </div>
         {/* ================= PORTFOLIO PERFORMANCE ================= */}

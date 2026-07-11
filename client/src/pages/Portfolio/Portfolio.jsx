@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 import "./Portfolio.css";
@@ -34,57 +35,7 @@ import {
   Cell,
 } from "recharts";
 
-const performanceData = [
-  { month: "Jan", value: 32500 },
-  { month: "Feb", value: 35100 },
-  { month: "Mar", value: 33800 },
-  { month: "Apr", value: 38600 },
-  { month: "May", value: 42100 },
-  { month: "Jun", value: 45620 },
-];
 
-const allocationData = [
-  { name: "TSLA", value: 6286, color: "#2563eb" },
-  { name: "AAPL", value: 4125, color: "#10b981" },
-  { name: "MSFT", value: 3890, color: "#f59e0b" },
-  { name: "NVDA", value: 2750, color: "#ef4444" },
-  { name: "AMZN", value: 2100, color: "#8b5cf6" },
-];
-
-const holdingsData = [
-  {
-    id: 1,
-    symbol: "TSLA",
-    company: "Tesla Inc.",
-    shares: 12,
-    price: 523.84,
-    change: "+2.41%",
-  },
-  {
-    id: 2,
-    symbol: "AAPL",
-    company: "Apple Inc.",
-    shares: 20,
-    price: 206.54,
-    change: "+1.15%",
-  },
-  {
-    id: 3,
-    symbol: "MSFT",
-    company: "Microsoft",
-    shares: 8,
-    price: 486.22,
-    change: "-0.64%",
-  },
-  {
-    id: 4,
-    symbol: "NVDA",
-    company: "NVIDIA",
-    shares: 15,
-    price: 183.17,
-    change: "+3.28%",
-  },
-];
 
 const notifications = [
   "Tesla gained 4.2% today.",
@@ -93,24 +44,165 @@ const notifications = [
   "Portfolio value increased by 2.6%.",
 ];
 
-const COLORS = ["#2563eb", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
 
 function Portfolio() {
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState("");
 
+  const [portfolio, setPortfolio] = useState([]);
+const [dashboardData, setDashboardData] = useState({
+  balance: 0,
+});
+
+const [userName, setUserName] = useState("");
+
   const [showNotifications, setShowNotifications] = useState(false);
 
   const [showProfile, setShowProfile] = useState(false);
 
-  const [selectedAsset, setSelectedAsset] = useState(allocationData[0]);
+  const [selectedAsset, setSelectedAsset] = useState(null);
 
   const [showSellModal, setShowSellModal] = useState(false);
 
   const [selectedHolding, setSelectedHolding] = useState(null);
 
   const [sellQuantity, setSellQuantity] = useState(1);
+
+  
+
+const COLORS = [
+  "#2563eb",
+  "#10b981",
+  "#f59e0b",
+  "#ef4444",
+  "#8b5cf6",
+];
+
+const allocationData = portfolio.map((item, index) => ({
+  name: item.stock.symbol,
+  value: item.quantity * item.stock.currentPrice,
+  color: COLORS[index % COLORS.length],
+}));
+
+  // ================= Portfolio Calculations =================
+
+// Total portfolio value
+const totalPortfolioValue = portfolio.reduce(
+  (total, item) => total + item.quantity * item.stock.currentPrice,
+  0
+);
+
+// Total investment
+const totalInvestment = portfolio.reduce(
+  (total, item) => total + item.quantity * item.averageBuyPrice,
+  0
+);
+
+// Total profit/loss
+const totalProfit = totalPortfolioValue - totalInvestment;
+
+// Today's change
+const todaysChange = portfolio.reduce(
+  (total, item) =>
+    total +
+    item.quantity *
+      (item.stock.currentPrice - item.stock.previousPrice),
+  0
+);
+
+// Portfolio growth %
+const growthPercentage =
+  totalInvestment > 0
+    ? ((totalProfit / totalInvestment) * 100).toFixed(2)
+    : 0;
+
+    const performanceData = [
+{
+month:"Investment",
+value:totalInvestment,
+},
+{
+month:"Current",
+value:totalPortfolioValue,
+},
+];
+
+    const fetchPortfolio = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/trade/portfolio",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setPortfolio(data);
+
+    if (data.length > 0) {
+  setSelectedAsset({
+    name: data[0].stock.symbol,
+    value: data[0].quantity * data[0].stock.currentPrice,
+    color: COLORS[0],
+  });
+} else {
+  setSelectedAsset(null);
+}} catch (err) {
+    console.log(err);
+  }
+};
+
+const fetchDashboard = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/dashboard",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setDashboardData(data);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/auth/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUserName(data.name);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+useEffect(() => {
+  fetchPortfolio();
+  fetchDashboard();
+  fetchProfile();
+}, []);
+
+  
+
   return (
     <div className="portfolioPage">
       {/* ================= SIDEBAR ================= */}
@@ -174,7 +266,10 @@ function Portfolio() {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
+        <button className="logoutBtn" onClick={() => {
+  localStorage.removeItem("token");
+  navigate("/login");
+}}>
           <FaSignOutAlt />
           Logout
         </button>
@@ -198,7 +293,9 @@ function Portfolio() {
           </div>
 
           <div className="topRight">
-            <div className="wallet">₹42,580.44</div>
+            <div className="wallet">
+    ₹{dashboardData.balance}
+</div>
 
             <div className="notification">
               <FaBell
@@ -223,7 +320,7 @@ function Portfolio() {
                 onClick={() => setShowProfile(!showProfile)}
               />
 
-              <span>Sam Blake</span>
+              <span>{userName}</span>
 
               {showProfile && (
                 <div className="profileBox">
@@ -231,7 +328,14 @@ function Portfolio() {
 
                   <p onClick={() => navigate("/settings")}>Settings</p>
 
-                  <p onClick={() => navigate("/login")}>Logout</p>
+                  <p
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
+  Logout
+</p>
                 </div>
               )}
             </div>
@@ -265,12 +369,12 @@ function Portfolio() {
 
             <div className="cardInfo">
               <h5>Total Portfolio Value</h5>
-              <h2>₹42,580.44</h2>
+              <h2>₹{totalPortfolioValue.toLocaleString()}</h2>
 
-              <span className="positive">
-                <FaArrowUp />
-                +8.25% This Month
-              </span>
+              <span className={totalProfit >= 0 ? "positive" : "negative"}>
+  {totalProfit >= 0 ? <FaArrowUp /> : <FaArrowDown />}
+  {growthPercentage}% Overall
+</span>
             </div>
           </div>
 
@@ -282,9 +386,21 @@ function Portfolio() {
             <div className="cardInfo">
               <h5>Total Profit</h5>
 
-              <h2>₹8,925.20</h2>
+              <h2
+  style={{
+    color: totalProfit >= 0 ? "#16a34a" : "#dc2626",
+  }}
+>
+  ₹{totalProfit.toLocaleString(undefined, {
+    maximumFractionDigits: 2,
+  })}
+</h2>
 
-              <span className="positive">+₹2,145.60 Today</span>
+              <span className={todaysChange >= 0 ? "positive" : "negative"}>
+₹{todaysChange.toLocaleString(undefined,{
+maximumFractionDigits:2,
+})} Today
+</span>
             </div>
           </div>
 
@@ -296,9 +412,9 @@ function Portfolio() {
             <div className="cardInfo">
               <h5>Total Holdings</h5>
 
-              <h2>4 Stocks</h2>
+              <h2>{portfolio.length} Stocks</h2>
 
-              <span>Tesla, Apple, Microsoft & NVIDIA</span>
+              <span>{portfolio.map(item => item.stock.symbol).join(", ")}</span>
             </div>
           </div>
 
@@ -310,9 +426,23 @@ function Portfolio() {
             <div className="cardInfo">
               <h5>Today's Change</h5>
 
-              <h2 style={{ color: "#16a34a" }}>+₹865.42</h2>
+              <h2
+  style={{
+    color: todaysChange >= 0 ? "#16a34a" : "#dc2626",
+  }}
+>
+  ₹{todaysChange.toLocaleString(undefined, {
+    maximumFractionDigits: 2,
+  })}
+</h2>
 
-              <span className="positive">+2.07%</span>
+<span
+  className={todaysChange >= 0 ? "positive" : "negative"}
+>
+  {totalPortfolioValue > 0
+    ? `${((todaysChange / totalPortfolioValue) * 100).toFixed(2)}%`
+    : "0.00%"}
+</span>
             </div>
           </div>
         </div>
@@ -415,16 +545,18 @@ function Portfolio() {
               </div>
 
               <div className="assetDetails">
-                <h2>{selectedAsset.name}</h2>
+                <h2>{selectedAsset?.name}</h2>
 
-                <h3>₹{selectedAsset.value.toLocaleString()}</h3>
+                <h3>
+  ₹{selectedAsset?.value?.toLocaleString() || 0}
+</h3>
 
                 <div className="assetColor">
                   <span
                     className="colorCircle"
                     style={{
-                      background: selectedAsset.color,
-                    }}
+  background: selectedAsset?.color,
+}}
                   />
 
                   <p>Current Investment</p>
@@ -469,60 +601,69 @@ function Portfolio() {
               </thead>
 
               <tbody>
-                {holdingsData
-                  .filter(
-                    (stock) =>
-                      stock.symbol
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase()) ||
-                      stock.company
-                        .toLowerCase()
-                        .includes(searchTerm.toLowerCase()),
-                  )
-                  .map((stock) => (
-                    <tr key={stock.id}>
-                      <td>
-                        <div className="stockInfo">
-                          <div className="stockLogo">
-                            {stock.symbol.charAt(0)}
-                          </div>
+                {portfolio
+  .filter(
+    (item) =>
+      item.stock.symbol
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase()) ||
+      item.stock.companyName
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase())
+  )
+  .map((item) => (
+    <tr key={item._id}>
+      <td>
+        <div className="stockInfo">
+          <div className="stockLogo">
+            {item.stock.symbol.charAt(0)}
+          </div>
 
-                          <div>
-                            <h4>{stock.symbol}</h4>
+          <div>
+            <h4>{item.stock.symbol}</h4>
 
-                            <p>{stock.company}</p>
-                          </div>
-                        </div>
-                      </td>
+            <p>{item.stock.companyName}</p>
+          </div>
+        </div>
+      </td>
 
-                      <td>{stock.shares}</td>
+      <td>{item.quantity}</td>
 
-                      <td>₹{stock.price.toLocaleString()}</td>
+      <td>₹{item.stock.currentPrice}</td>
 
-                      <td>
-                        <span
-                          className={
-                            stock.change.startsWith("+") ? "gain" : "loss"
-                          }
-                        >
-                          {stock.change}
-                        </span>
-                      </td>
+      <td>
+  <span
+    className={
+      item.stock.currentPrice >= item.averageBuyPrice
+        ? "gain"
+        : "loss"
+    }
+  >
+    {item.averageBuyPrice > 0
+      ? (
+          ((item.stock.currentPrice - item.averageBuyPrice) /
+            item.averageBuyPrice) *
+          100
+        ).toFixed(2)
+      : "0.00"}
+    %
+  </span>
+</td>
 
-                      <td>
-                        <button
-                          className="sellBtn"
-                          onClick={() => {
-                            setSelectedHolding(stock);
-                            setSellQuantity(1);
-                            setShowSellModal(true);
-                          }}
-                        >
-                          Sell
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+      <td>
+        <button
+          className="sellBtn"
+          onClick={() => {
+            setSelectedHolding(item);
+            setSellQuantity(1);
+            setShowSellModal(true);
+          }}
+        >
+          Sell
+        </button>
+      </td>
+    </tr>
+))}
               </tbody>
             </table>
           </div>
@@ -534,7 +675,7 @@ function Portfolio() {
           <div className="modalOverlay">
             <div className="sellModal">
               <div className="modalHeader">
-                <h2>Sell {selectedHolding.symbol}</h2>
+                <h2>Sell {selectedHolding.stock.symbol}</h2>
 
                 <button
                   className="closeBtn"
@@ -546,15 +687,15 @@ function Portfolio() {
 
               <div className="modalBody">
                 <div className="stockSummary">
-                  <h3>{selectedHolding.company}</h3>
+                  <h3>{selectedHolding.stock.companyName}</h3>
 
                   <p>
                     Current Price :
-                    <strong>₹{selectedHolding.price.toLocaleString()}</strong>
+                    <strong>₹{selectedHolding.stock.currentPrice.toLocaleString()}</strong>
                   </p>
 
                   <p>
-                    Available Shares :<strong>{selectedHolding.shares}</strong>
+                    Available Shares :<strong>{selectedHolding.quantity}</strong>
                   </p>
                 </div>
 
@@ -575,7 +716,7 @@ function Portfolio() {
                     <button
                       onClick={() =>
                         setSellQuantity((prev) =>
-                          Math.min(selectedHolding.shares, prev + 1),
+                          Math.min(selectedHolding.quantity, prev + 1),
                         )
                       }
                     >
@@ -588,7 +729,9 @@ function Portfolio() {
                   <h3>Estimated Amount</h3>
 
                   <h2>
-                    ₹{(selectedHolding.price * sellQuantity).toLocaleString()}
+                    ₹{(
+selectedHolding.stock.currentPrice * sellQuantity
+).toLocaleString()}
                   </h2>
                 </div>
                 <div className="modalButtons">
@@ -601,13 +744,35 @@ function Portfolio() {
 
                   <button
                     className="confirmSellBtn"
-                    onClick={() => {
-                      alert(
-                        `Successfully sold ${sellQuantity} share(s) of ${selectedHolding.symbol}`,
-                      );
+                    onClick={async () => {
+  try {
+    const token = localStorage.getItem("token");
 
-                      setShowSellModal(false);
-                    }}
+    const { data } = await axios.post(
+      "http://localhost:5000/api/trade/sell",
+      {
+        symbol: selectedHolding.stock.symbol,
+        quantity: sellQuantity,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    alert(data.message);
+
+await fetchPortfolio();
+await fetchDashboard();
+
+setShowSellModal(false);
+
+  } catch (err) {
+    alert(err.response?.data?.message || "Sell failed");
+  }
+}}
+
                   >
                     Confirm Sell
                   </button>
