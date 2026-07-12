@@ -706,6 +706,39 @@ button:hover {
   background: #1439b3;
 }
 
+/* ---------- DARK THEME ---------- */
+
+body.dark-theme {
+  background: #111827;
+  color: white;
+}
+
+body.dark-theme .mainContent {
+  background: #111827;
+}
+
+body.dark-theme .settingsCard,
+body.dark-theme .topbar {
+  background: #1f2937;
+  color: white;
+}
+
+body.dark-theme input,
+body.dark-theme select {
+  background: #374151;
+  color: white;
+  border: none;
+}
+
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme p,
+body.dark-theme span {
+  color: white;
+}
+
 /* ===========================================
    END OF SETTINGS.CSS
 =========================================== */

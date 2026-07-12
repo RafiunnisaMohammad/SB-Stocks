@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./Settings.css";
 import { useNavigate } from "react-router-dom";
 
@@ -38,7 +39,9 @@ const Settings = () => {
   // SETTINGS STATES
   // ===========================
 
-  const [theme, setTheme] = useState("Light");
+  const [theme, setTheme] = useState(
+  localStorage.getItem("theme") || "Light"
+);
 
   const [priceAlerts, setPriceAlerts] = useState(true);
   const [orderUpdates, setOrderUpdates] = useState(true);
@@ -51,6 +54,9 @@ const Settings = () => {
   const [analytics, setAnalytics] = useState(true);
 
   const [language, setLanguage] = useState("English (US)");
+
+  const [userName, setUserName] = useState("");
+const [wallet, setWallet] = useState(0);
 
   // ===========================
   // SAMPLE NOTIFICATIONS
@@ -65,6 +71,37 @@ const Settings = () => {
   // ======================================
   // JSX START
   // ======================================
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/auth/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUserName(data.name);
+    setWallet(data.balance);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+useEffect(() => {
+  document.body.className = "";
+
+  if (theme === "Dark") {
+    document.body.classList.add("dark-theme");
+  }
+
+  localStorage.setItem("theme", theme);
+}, [theme]);
 
   return (
     <div className="settingsPage">
@@ -116,7 +153,13 @@ const Settings = () => {
           </ul>
         </div>
 
-        <button className="logoutBtn" onClick={() => navigate("/login")}>
+        <button
+  className="logoutBtn"
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
           <FaSignOutAlt />
           Logout
         </button>
@@ -135,7 +178,9 @@ const Settings = () => {
           </div>
 
           <div className="topRight">
-            <div className="wallet">₹42,580.44</div>
+            <div className="wallet">
+₹{(wallet || 0).toLocaleString()}
+</div>
 
             {/* Notifications */}
 
@@ -164,7 +209,7 @@ const Settings = () => {
                 onClick={() => setShowProfile(!showProfile)}
               />
 
-              <span>Sam Blake</span>
+              <span>{userName}</span>
 
               {showProfile && (
                 <div className="profileBox">
@@ -172,7 +217,10 @@ const Settings = () => {
 
                   <p onClick={() => navigate("/settings")}>Settings</p>
 
-                  <p onClick={() => navigate("/login")}>Logout</p>
+                  <p onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+}}>Logout</p>
                 </div>
               )}
             </div>
@@ -331,7 +379,7 @@ const Settings = () => {
 
             <div
               className="settingRow clickable"
-              onClick={() => alert("Change Password")}
+              onClick={() => navigate("/change-password")}
             >
               <div className="settingLeft">
                 <FaLock />

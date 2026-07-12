@@ -222,17 +222,17 @@ useEffect(() => {
               </button>
             </li>
 
-            <li className="active">
-              <button type="button" onClick={() => navigate("/portfolio")}>
-                <FaBriefcase />
-                Portfolio
-              </button>
-            </li>
-
             <li>
               <button type="button" onClick={() => navigate("/Markets")}>
                 <FaChartLine />
                 Markets
+              </button>
+            </li>
+
+            <li className="active">
+              <button type="button" onClick={() => navigate("/portfolio")}>
+                <FaBriefcase />
+                Portfolio
               </button>
             </li>
 

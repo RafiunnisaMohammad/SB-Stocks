@@ -11,6 +11,7 @@ import Transactions from "./pages/Transactions/Transactions";
 import Watchlist from "./pages/Watchlist/Watchlist";
 import Profile from "./pages/Profile/Profile";
 import Settings from "./pages/Settings/Settings";
+import ChangePassword from "./pages/ChangePassword/ChangePassword";
 function App() {
   return (
     <Routes>
@@ -26,6 +27,10 @@ function App() {
       <Route path="/Watchlist" element={<Watchlist />} />
       <Route path="/Profile" element={<Profile />} />
       <Route path="/Settings" element={<Settings />} />
+      <Route
+  path="/change-password"
+  element={<ChangePassword />}
+/>
     </Routes>
   );
 }

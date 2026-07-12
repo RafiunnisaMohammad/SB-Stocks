@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import "./Profile.css";
 import { useNavigate } from "react-router-dom";
 
@@ -16,9 +17,8 @@ import {
   FaWallet,
   FaEnvelope,
   FaPhone,
-  FaMapMarkerAlt,
   FaShieldAlt,
-  FaKey,
+  FaMapMarkerAlt,
   FaEdit,
 } from "react-icons/fa";
 
@@ -31,17 +31,9 @@ const Profile = () => {
   // USER DATA
   // ==========================================
 
-  const [user, setUser] = useState({
-    name: "Sam Blake",
-    email: "sam.blake@example.com",
-    phone: "+1 (555) 019-2288",
-    location: "San Francisco, CA",
-    memberSince: "Jan 2025",
-    wallet: 42580.44,
-    portfolio: 44031.5,
-    trades: 8,
-    winRate: 68,
-  });
+
+
+  const [user, setUser] = useState({});
 
   // ==========================================
   // STATES
@@ -90,6 +82,31 @@ const Profile = () => {
   // ==========================================
   // JSX STARTS IN PART 2
   // ==========================================
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUser(data);
+    setEditUser(data);
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+useEffect(() => {
+  fetchProfile();
+}, []);
 
   return (
     <div className="profilePage">
@@ -161,7 +178,7 @@ const Profile = () => {
 
           <div className="topRight">
             <div className="wallet">
-              <FaWallet />₹{user.wallet.toLocaleString()}
+              <FaWallet />₹{Number(user.balance || 0).toLocaleString()}
             </div>
 
             {/* Notification */}
@@ -199,7 +216,14 @@ const Profile = () => {
 
                   <p onClick={() => navigate("/settings")}>Settings</p>
 
-                  <p onClick={() => navigate("/login")}>Logout</p>
+                  <p
+  onClick={() => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  }}
+>
+  Logout
+</p>
                 </div>
               )}
             </div>
@@ -228,9 +252,11 @@ const Profile = () => {
           <div className="profileCard">
             <div className="profileAvatar">
               {user.name
-                .split(" ")
-                .map((word) => word[0])
-                .join("")}
+  ? user.name
+      .split(" ")
+      .map((word) => word[0])
+      .join("")
+  : "U"}
             </div>
 
             <h2>{user.name}</h2>
@@ -243,7 +269,7 @@ const Profile = () => {
                 Virtual Wallet
               </span>
 
-              <h1>₹{Number(user.wallet).toLocaleString()}</h1>
+              <h1>₹{Number(user.balance || 0).toLocaleString()}</h1>
             </div>
 
             <button className="editBtn" onClick={() => setShowEditModal(true)}>
@@ -297,7 +323,9 @@ const Profile = () => {
                   <div>
                     <small>Member Since</small>
 
-                    <h4>{user.memberSince}</h4>
+                    <h4>{user.createdAt
+  ? new Date(user.createdAt).toLocaleDateString()
+  : ""}</h4>
                   </div>
                 </div>
               </div>
@@ -307,13 +335,13 @@ const Profile = () => {
 
             <div className="statsGrid">
               <div className="statCard">
-                <h2>₹{Number(user.portfolio).toLocaleString()}</h2>
+                <h2>₹{Number(user.portfolioValue || 0).toLocaleString()}</h2>
 
                 <p>Portfolio Value</p>
               </div>
 
               <div className="statCard">
-                <h2>{user.trades}</h2>
+                <h2>{user.totalTrades}</h2>
 
                 <p>Total Trades</p>
               </div>
@@ -333,37 +361,7 @@ const Profile = () => {
             ========================================== */}
             {/* ================= SECURITY SECTION ================= */}
 
-            <div className="securitySection">
-              <h2>Security</h2>
-
-              <div className="securityCard">
-                <div>
-                  <FaKey className="securityIcon" />
-
-                  <div>
-                    <h4>Change Password</h4>
-
-                    <p>Update your account password regularly.</p>
-                  </div>
-                </div>
-
-                <button className="securityBtn">Change</button>
-              </div>
-
-              <div className="securityCard">
-                <div>
-                  <FaShieldAlt className="securityIcon" />
-
-                  <div>
-                    <h4>Two-Factor Authentication</h4>
-
-                    <p>Protect your account with extra security.</p>
-                  </div>
-                </div>
-
-                <button className="securityBtn">Enable</button>
-              </div>
-            </div>
+            
           </div>
         </div>
 
