@@ -30,6 +30,16 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 100000,
     },
+
+    phone: {
+  type: String,
+  default: "",
+},
+
+location: {
+  type: String,
+  default: "",
+},
   },
   {
     timestamps: true,

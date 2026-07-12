@@ -7,6 +7,8 @@ const stockRoutes = require("./routes/stockRoutes");
 const tradeRoutes = require("./routes/tradeRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const watchlistRoutes = require("./routes/watchlistRoutes");
+const transactionRoutes = require("./routes/transactionRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const {
   notFound,
@@ -28,6 +30,8 @@ app.use("/api/stocks", stockRoutes);
 app.use("/api/trade", tradeRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/watchlist", watchlistRoutes);
+app.use("/api/transactions", transactionRoutes);
+app.use("/api/profile", profileRoutes);
 
 // Error middleware
 app.use(notFound);
