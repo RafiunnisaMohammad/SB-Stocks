@@ -53,7 +53,6 @@ const Settings = () => {
   const [publicProfile, setPublicProfile] = useState(false);
   const [analytics, setAnalytics] = useState(true);
 
-  const [language, setLanguage] = useState("English (US)");
 
   const [userName, setUserName] = useState("");
 const [wallet, setWallet] = useState(0);
@@ -391,13 +390,13 @@ useEffect(() => {
             </div>
           </div>
 
-          {/* ================= PRIVACY & LANGUAGE ================= */}
+          {/* ================= PRIVACY ================= */}
 
           <div className="settingsCard">
             <div className="cardTitle">
               <FaGlobe />
 
-              <h2>Privacy & Language</h2>
+              <h2>Privacy</h2>
             </div>
 
             <div className="settingRow">
@@ -434,20 +433,6 @@ useEffect(() => {
 
                 <span className="slider"></span>
               </label>
-            </div>
-
-            <div className="languageBox">
-              <label>Language</label>
-
-              <select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-              >
-                <option>English (US)</option>
-                <option>English (UK)</option>
-                <option>Hindi</option>
-                <option>Telugu</option>
-              </select>
             </div>
           </div>
         </div>

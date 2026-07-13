@@ -484,39 +484,6 @@ body {
   transform: translateX(25px);
 }
 
-/* ===========================================
-   LANGUAGE SECTION
-=========================================== */
-
-.languageBox {
-  margin-top: 25px;
-  display: flex;
-  flex-direction: column;
-}
-
-.languageBox label {
-  font-size: 15px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 10px;
-}
-
-.languageBox select {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #d9d9d9;
-  border-radius: 12px;
-  outline: none;
-  background: #fff;
-  font-size: 15px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.languageBox select:focus {
-  border-color: #1b4ddb;
-  box-shadow: 0 0 8px rgba(27, 77, 219, 0.2);
-}
 
 /* ===========================================
    CARD ANIMATION
