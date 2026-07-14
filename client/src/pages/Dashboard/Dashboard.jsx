@@ -22,13 +22,32 @@ const Dashboard = () => {
 
   const [showNotifications, setShowNotifications] = useState(false);
 const [showProfile, setShowProfile] = useState(false);
-
+const [userName, setUserName] = useState("");
   const [dashboardData, setDashboardData] = useState({
   balance: 0,
   portfolioValue: 0,
   totalHoldings: 0,
   totalTransactions: 0,
 });
+
+const fetchProfile = async () => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const { data } = await axios.get(
+      "http://localhost:5000/api/auth/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setUserName(data.name);
+  } catch (err) {
+    console.log(err);
+  }
+};
 
 useEffect(() => {
   const fetchDashboard = async () => {
@@ -51,6 +70,7 @@ useEffect(() => {
   };
 
   fetchDashboard();
+  fetchProfile();
 }, []);
 
   const handleLogout = () => {
@@ -61,11 +81,11 @@ useEffect(() => {
 };
 
   const notifications = [
-    "Apple stock increased 5%",
-    "Tesla reached your target",
-    "Portfolio updated",
-    "Welcome back, Sam!",
-  ];
+  "Apple stock increased 5%",
+  "Tesla reached your target",
+  "Portfolio updated",
+  `Welcome back, ${userName || "User"}!`,
+];
 
   return (
     <div className="dashboard">
@@ -156,10 +176,10 @@ useEffect(() => {
           </li>
         </ul>
 
-        <button className="logoutBtn">
-          <FaSignOutAlt />
-          Logout
-        </button>
+        <button className="logoutBtn" onClick={handleLogout}>
+  <FaSignOutAlt />
+  Logout
+</button>
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
@@ -177,7 +197,9 @@ useEffect(() => {
             <div className="wallet">
               <FaWallet />
 
-              <span>₹{dashboardData.balance}</span>
+              <span>
+  ₹{Number(dashboardData.balance || 0).toLocaleString()}
+</span>
             </div>
 
             {/* Notification */}
@@ -215,7 +237,7 @@ useEffect(() => {
 
               {showProfile && (
                 <div className="profilePopup">
-                  <h4>Sam Blake</h4>
+                  <h4>{userName}</h4>
 
                   <button onClick={() => navigate("/profile")}>
                     My Profile
@@ -233,16 +255,15 @@ useEffect(() => {
         </div>
         {/* ================= WELCOME ================= */}
         <div className="welcome">
-          <h1>Welcome back, Sam 👋</h1>
-
-          <p>Here's how your virtual portfolio is doing today.</p>
-        </div>
+  <h1>Welcome back, {userName || "User"} 👋</h1>
+  <p>Here's how your virtual portfolio is doing today.</p>
+</div>
         {/* ================= SUMMARY CARDS ================= */}
         <div className="summaryCards">
           <div className="card">
             <p>Virtual Wallet</p>
 
-            <h2>₹{dashboardData.balance}</h2>
+            <h2>₹{Number(dashboardData.balance || 0).toLocaleString()}</h2>
 
             <span>Available Cash</span>
           </div>
@@ -250,7 +271,7 @@ useEffect(() => {
           <div className="card">
             <p>Portfolio Value</p>
 
-            <h2>₹{dashboardData.portfolioValue}</h2>
+            <h2>₹{Number(dashboardData.portfolioValue || 0).toLocaleString()}</h2>
 
             <span>Invested Value</span>
           </div>

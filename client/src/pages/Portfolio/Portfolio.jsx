@@ -79,17 +79,22 @@ const COLORS = [
   "#8b5cf6",
 ];
 
-const allocationData = portfolio.map((item, index) => ({
-  name: item.stock.symbol,
-  value: item.quantity * item.stock.currentPrice,
-  color: COLORS[index % COLORS.length],
-}));
+const allocationData = portfolio
+  .filter((item) => item.stock)
+  .map((item, index) => ({
+    name: item.stock.symbol,
+    value: item.quantity * item.stock.currentPrice,
+    color: COLORS[index % COLORS.length],
+  }));
 
   // ================= Portfolio Calculations =================
 
 // Total portfolio value
 const totalPortfolioValue = portfolio.reduce(
-  (total, item) => total + item.quantity * item.stock.currentPrice,
+  (total, item) =>
+    item.stock
+      ? total + item.quantity * item.stock.currentPrice
+      : total,
   0
 );
 
@@ -105,9 +110,11 @@ const totalProfit = totalPortfolioValue - totalInvestment;
 // Today's change
 const todaysChange = portfolio.reduce(
   (total, item) =>
-    total +
-    item.quantity *
-      (item.stock.currentPrice - item.stock.previousPrice),
+    item.stock
+      ? total +
+        item.quantity *
+          (item.stock.currentPrice - item.stock.previousPrice)
+      : total,
   0
 );
 
@@ -143,10 +150,12 @@ value:totalPortfolioValue,
 
     setPortfolio(data);
 
-    if (data.length > 0) {
+    const validPortfolio = data.filter(item => item.stock);
+
+if (validPortfolio.length > 0) {
   setSelectedAsset({
-    name: data[0].stock.symbol,
-    value: data[0].quantity * data[0].stock.currentPrice,
+    name: validPortfolio[0].stock.symbol,
+    value: validPortfolio[0].quantity * validPortfolio[0].stock.currentPrice,
     color: COLORS[0],
   });
 } else {
@@ -414,7 +423,12 @@ maximumFractionDigits:2,
 
               <h2>{portfolio.length} Stocks</h2>
 
-              <span>{portfolio.map(item => item.stock.symbol).join(", ")}</span>
+              <span>
+  {portfolio
+    .filter(item => item.stock)
+    .map(item => item.stock.symbol)
+    .join(", ")}
+</span>
             </div>
           </div>
 
@@ -602,6 +616,7 @@ maximumFractionDigits:2,
 
               <tbody>
                 {portfolio
+  .filter(item => item.stock)
   .filter(
     (item) =>
       item.stock.symbol
@@ -611,6 +626,7 @@ maximumFractionDigits:2,
         .toLowerCase()
         .includes(searchTerm.toLowerCase())
   )
+
   .map((item) => (
     <tr key={item._id}>
       <td>

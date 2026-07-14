@@ -89,7 +89,7 @@ const fetchWatchlist = async () => {
         },
       }
     );
-
+    console.log(data);
     setWatchlist(data);
   } catch (err) {
   alert(err.response?.data?.message || "Unable to load watchlist");
@@ -249,7 +249,7 @@ const confirmBuy = async () => {
               Dashboard
             </li>
 
-            <li onClick={() => navigate("/stockmarket")}>
+            <li onClick={() => navigate("/Markets")}>
               <FaChartLine />
               Markets
             </li>

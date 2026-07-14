@@ -191,7 +191,7 @@ useEffect(() => {
 
             <div className="topRight">
               <div className="wallet">
-  ₹{dashboardData.balance}
+  ₹{Number(dashboardData.balance || 0).toLocaleString()}
 </div>
 
               {/* NOTIFICATIONS */}
@@ -225,7 +225,9 @@ useEffect(() => {
 
                 {showProfile && (
                   <div className="profileBox">
-                    <p>My Profile</p>
+                    <p onClick={() => navigate("/profile")}>
+    My Profile
+</p>
 
                     <p>Settings</p>
 
@@ -304,22 +306,23 @@ useEffect(() => {
 
               <tbody>
                 {transactions
+  .filter((tx) => {
+    if (!tx.stock) {
+      return false;
+    }
 
-                  .filter((tx) => {
-                    const matchesSearch =
-                      tx.stock.symbol
+    const matchesSearch =
+      tx.stock.symbol
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase()) ||
+      tx._id.toLowerCase().includes(searchTerm.toLowerCase());
 
-                        .toLowerCase()
+    const matchesTab =
+      activeTab === "ALL" ||
+      tx.transactionType === activeTab;
 
-                        .includes(searchTerm.toLowerCase()) ||
-                      tx._id.toLowerCase().includes(searchTerm.toLowerCase());
-
-                    const matchesTab =
-  activeTab === "ALL" ||
-  tx.transactionType === activeTab;
-
-                    return matchesSearch && matchesTab;
-                  })
+    return matchesSearch && matchesTab;
+  })
 
                   .map((tx) => (
                     <tr key={tx._id}>

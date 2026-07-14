@@ -88,7 +88,7 @@ const fetchProfile = async () => {
     const token = localStorage.getItem("token");
 
     const { data } = await axios.get(
-      "http://localhost:5000/api/profile",
+      "http://localhost:5000/api/auth/profile",
       {
         headers: {
           Authorization: `Bearer ${token}`,
