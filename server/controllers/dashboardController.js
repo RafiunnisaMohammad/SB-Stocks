@@ -21,9 +21,13 @@ const getDashboard = async (req, res) => {
     // Calculate portfolio value
     let portfolioValue = 0;
 
+    console.log("Portfolios:", portfolios);
+
     portfolios.forEach((item) => {
-      portfolioValue += item.quantity * item.stock.currentPrice;
-    });
+  if (item.stock) {
+    portfolioValue += item.quantity * item.stock.currentPrice;
+  }
+});
 
     res.status(200).json({
       balance: user.balance,

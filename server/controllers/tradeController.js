@@ -199,10 +199,14 @@ const getPortfolio = async (req, res) => {
 const getTransactions = async (req, res) => {
   try {
     const transactions = await Transaction.find({
-      user: req.user.id,
-    })
-      .populate("stock")
-      .sort({ createdAt: -1 });
+  user: req.user.id,
+})
+.populate("stock")
+.sort({ createdAt: -1 });
+
+console.log(
+  JSON.stringify(transactions, null, 2)
+);
 
     res.status(200).json(transactions);
 

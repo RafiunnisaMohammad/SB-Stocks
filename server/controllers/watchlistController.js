@@ -7,32 +7,33 @@ const getWatchlist = async (req, res) => {
     const watchlist = await Watchlist.find({
       user: req.user.id,
     }).populate("stock");
+    console.log(watchlist);
 
     // Add extra fields for frontend
-    const formattedWatchlist = watchlist.map((item) => {
-      const stock = item.stock;
+    const formattedWatchlist = watchlist
+  .filter(item => item.stock)   // Ignore invalid watchlist records
+  .map((item) => {
+    const stock = item.stock;
 
-      const difference = stock.currentPrice - stock.previousPrice;
+    const difference = stock.currentPrice - stock.previousPrice;
 
-      const percent =
-  stock.previousPrice === 0
-    ? "0.00"
-    : ((difference / stock.previousPrice) * 100).toFixed(2);
+    const percent =
+      stock.previousPrice === 0
+        ? "0.00"
+        : ((difference / stock.previousPrice) * 100).toFixed(2);
 
-      return {
-        ...item.toObject(),
+    return {
+      ...item.toObject(),
+      stock: {
+        ...stock.toObject(),
+        change: `${difference >= 0 ? "+" : ""}${percent}%`,
+        today: `${difference >= 0 ? "+" : ""}₹${difference.toFixed(2)} today`,
+        color: difference >= 0 ? "green" : "red",
+      },
+    };
+  });
 
-        stock: {
-          ...stock.toObject(),
-
-          change: `${difference >= 0 ? "+" : ""}${percent}%`,
-
-          today: `${difference >= 0 ? "+" : ""}₹${difference.toFixed(2)} today`,
-
-          color: difference >= 0 ? "green" : "red",
-        },
-      };
-    });
+    console.log(formattedWatchlist);
 
     res.status(200).json(formattedWatchlist);
 
