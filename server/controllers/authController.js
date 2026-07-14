@@ -57,6 +57,9 @@ const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
+    console.log("Email from frontend:", email);
+console.log("Password from frontend:", password);
+
     if (!email?.trim() || !password?.trim()) {
   return res.status(400).json({
     message: "Email and password are required",
@@ -65,6 +68,8 @@ const loginUser = async (req, res) => {
 
     const user = await User.findOne({ email });
 
+    console.log("User found:", user);
+
     if (!user) {
       return res.status(401).json({
         message: "Invalid email or password",
@@ -72,6 +77,8 @@ const loginUser = async (req, res) => {
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
+
+    console.log("Password Match:", isMatch);
 
     if (!isMatch) {
       return res.status(401).json({
